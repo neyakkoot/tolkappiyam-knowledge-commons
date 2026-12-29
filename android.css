@@ -1,0 +1,271 @@
+/* ===========================================================================
+   android.css — app-only chrome. Loaded ONLY by the copy of the portal that
+   ships inside the Android APK; the web edition is untouched.
+
+   On a 375px-wide phone the web masthead is 529px tall and the hero quote adds
+   another 194px, so 70% of the first screen was chrome before a single line of
+   Tolkappiyam appeared. In a standalone app most of that masthead is redundant:
+   the launcher icon and app name already say whose app this is.
+
+   Nothing is deleted. The Government of India / Ministry of Education strip and
+   the full institution identity are MOVED into the drawer by android.js, where
+   they stay one tap away. The rules below hide them where they used to sit and
+   re-show them at their new home, so there is no flash of the old layout.
+   =========================================================================== */
+
+/* ---- 1. hide the pieces android.js relocates ---------------------------- */
+.gov-strip,
+.mast-in .mast-t,
+.mast-in .mast-right,
+header.mast .subbar { display: none !important; }
+
+/* ---- 2. the app bar ----------------------------------------------------- */
+header.mast {
+  position: sticky; top: 0; z-index: 60;
+  box-shadow: 0 1px 0 var(--line), 0 2px 10px rgba(20,15,5,.06);
+}
+header.mast .mast-in {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 5px 10px; max-width: none;
+}
+header.mast .logo { height: 30px; }
+header.mast .menu-btn { font-size: 22px; line-height: 1; padding: 6px 4px; }
+
+/* The institution names moved to the drawer, so the bar needs its own title.
+   One line, ellipsised — never allowed to wrap the bar to a second row. */
+.app-title {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--serif); font-weight: 700; font-size: 17px;
+  color: var(--cictred); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-theme="dark"] .app-title { color: var(--ochre-soft); }
+
+/* Language toggle stays in the bar; it is a reading control, not branding. */
+header.mast #langBtn { flex: 0 0 auto; margin-left: auto; }
+
+/* The tricolour rule is 3px of national identity — cheap, so it stays. */
+header.mast .tricolour { display: block; }
+
+/* ---- 3. relocated blocks, restyled for the drawer ----------------------- */
+#side .app-ident {
+  padding: 14px 16px 12px; border-bottom: 1px solid var(--line);
+  background: var(--paper-card);
+}
+#side .app-ident .mast-t { display: block !important; line-height: 1.35; }
+#side .app-ident .mast-t .ta { font-size: 15px; }
+#side .app-ident .mast-t .en { font-size: 11.5px; margin-top: 2px; }
+#side .app-ident .mast-right {
+  display: flex !important; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: 10px;
+}
+
+#side .app-govfoot {
+  margin-top: auto; border-top: 1px solid var(--line);
+  background: var(--ink); color: #e9dfc4;
+}
+#side .app-govfoot .gov-strip { display: block !important; background: transparent; }
+#side .app-govfoot .gov-in {
+  display: block; padding: 10px 16px; font-size: 11px; line-height: 1.7;
+}
+#side .app-govfoot .gov-in .sep { display: none; }
+#side .app-govfoot .gov-in span { display: block; }
+#side .app-govfoot .gov-in .auto { margin-left: 0; }
+
+/* The drawer now has a header and a footer, so it must be a column that can
+   scroll in the middle rather than one long scrolling block. */
+#side { display: flex; flex-direction: column; }
+#side > .search-wrap { flex: 0 0 auto; }
+#side > #tree, #side > div:not(.app-ident):not(.app-govfoot):not(.search-wrap) {
+  flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+
+/* ---- 4. the corpus counts ---------------------------------------------- */
+/* Useful on arrival, pointless following you down every page — so they move
+   out of the sticky header and onto the home screen only. */
+.hero .subbar {
+  display: block !important; position: static;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  margin-top: 14px;
+}
+.hero .subbar .subbar-in {
+  /* the portal wraps these five counts onto three lines at phone width;
+     one horizontally-scrollable row costs 21px instead of 71px */
+  display: flex; flex-wrap: nowrap; gap: 14px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding: 7px 14px; scrollbar-width: none;
+}
+.hero .subbar .subbar-in::-webkit-scrollbar { display: none; }
+.hero .subbar .subbar-in > * { flex: 0 0 auto; white-space: nowrap; }
+
+/* ---- 5. reclaim vertical space on the home screen ----------------------- */
+/* The hero is desktop-proportioned: 26px block padding and a 24px quote mark
+   are fine on a 1500px page and wasteful on a 375px phone. Same content,
+   phone-appropriate scale. */
+.hero { padding: 14px 16px 10px !important; }
+.hero-title { font-size: 19px !important; line-height: 1.3; }
+.hero-quote { font-size: 14.5px !important; padding: 10px 0 6px !important; line-height: 1.55; }
+.hero-quote .qm { font-size: 17px !important; }
+.hero-en { font-size: 13px !important; }
+.hero-quote cite { font-size: 11.5px !important; }
+.hero-quote, .hero-en { max-width: 100%; }
+
+/* ---- 6. touch targets --------------------------------------------------- */
+/* Android's accessibility guidance is a 48dp minimum; several of these controls
+   were sized for a mouse pointer. */
+header.mast .menu-btn,
+header.mast #langBtn,
+#side .app-ident .mast-right a,
+#side .app-ident .mast-right button { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---- 7. app feel -------------------------------------------------------- */
+/* Long-press text selection and the blue tap flash both read as "web page". */
+body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+button, .menu-btn, .fitem, .head { -webkit-user-select: none; user-select: none; }
+/* but never disable selection on the text people came to read */
+#main, .verse, .line, .urai-block { -webkit-user-select: text; user-select: text; }
+
+/* ---- 8. retire the hero once reading starts ---------------------------- */
+/* Set by android.js on the first navigation. The landing view keeps its quote
+   and counts; every page after it starts at the content. */
+html.nav-started .hero { display: none !important; }
+
+/* ---- 9. search lives in the app bar, not the drawer -------------------- */
+header.mast .search-wrap {
+  display: block; padding: 8px 10px 10px; border-top: 1px solid var(--line-soft);
+  background: var(--paper-card);
+}
+header.mast .search-wrap #search {
+  width: 100%; min-height: 42px; font-size: 15px; font-family: var(--sans);
+  padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--paper); color: var(--tx); -webkit-appearance: none; appearance: none;
+}
+header.mast .search-wrap #search:focus {
+  outline: none; border-color: var(--ochre);
+  box-shadow: 0 0 0 3px rgba(176,122,44,.16);
+}
+/* The hint duplicates the placeholder and costs a line of a phone screen. */
+header.mast .search-wrap #searchHint { display: none; }
+
+/* ---- 10. bottom navigation --------------------------------------------- */
+/* Fixed app shell. MainActivity already pads the WebView by the system bars,
+   so this sits clear of the gesture bar without needing env() insets. */
+.appnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--paper-card); border-top: 1px solid var(--line);
+  box-shadow: 0 -2px 12px rgba(20,15,5,.07);
+}
+.appnav button {
+  appearance: none; -webkit-appearance: none; background: none; border: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; min-height: 58px; padding: 7px 2px 8px;
+  font-family: var(--sans); font-size: 11px; line-height: 1.2;
+  /* --tx-faint and plain --ochre measured 3.81:1 and 3.46:1 on the bar, under
+     the 4.5:1 WCAG AA floor for text this small. --tx-soft and --ochre-deep
+     clear it in both themes (the dark palette redefines both). */
+  color: var(--tx-soft); cursor: pointer; position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.appnav button svg { width: 23px; height: 23px; flex: 0 0 auto; }
+.appnav button span { white-space: nowrap; }
+.appnav button.on { color: var(--ochre-deep); font-weight: 600; }
+/* A 2px rail reads as "you are here" without relying on colour alone. */
+.appnav button.on::before {
+  content: ""; position: absolute; top: 0; left: 22%; right: 22%;
+  height: 2px; background: var(--ochre-deep); border-radius: 0 0 2px 2px;
+}
+.appnav button:active { background: var(--line-soft); }
+.appnav button:focus-visible { outline: 2px solid var(--ochre); outline-offset: -3px; }
+
+/* Keep the last line of the text clear of the bar. */
+html.has-appnav body { padding-bottom: 66px; }
+/* The scroll-to-top button would otherwise sit under the bar. */
+html.has-appnav #toTop { bottom: 76px; }
+
+/* The drawer now carries only the corpus tree and the institutional block, so
+   it no longer needs to be the primary way around the app. */
+html.has-appnav #side { padding-bottom: 66px; }
+
+/* ---- 11. recitation audio ---------------------------------------------- */
+/* Row on the இயல் / பாயிரம் header */
+.iyal-audio {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 12px 0 14px;
+}
+.iyal-audio-btn {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 42px;
+  padding: 8px 16px; border-radius: 999px; font-family: var(--sans);
+  font-size: 14.5px; font-weight: 600; color: var(--paper);
+  background: var(--ochre-deep); border: 0;
+}
+.iyal-audio-btn.on { background: var(--teal); }
+.iyal-audio-btn:active { filter: brightness(.92); }
+.iyal-audio-d { font-weight: 400; opacity: .85; font-variant-numeric: tabular-nums; }
+.iyal-audio-by { font-size: 12.5px; color: var(--tx-soft); }
+
+/* Mini player, docked above the bottom bar */
+.apl {
+  position: fixed; left: 0; right: 0; bottom: 59px; z-index: 69;
+  display: none; align-items: center; gap: 10px;
+  padding: 7px 10px 6px; background: var(--paper-card);
+  border-top: 1px solid var(--line); box-shadow: 0 -2px 12px rgba(20,15,5,.07);
+}
+html.has-apl .apl { display: flex; }
+.apl-play, .apl-close {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
+  background: none; color: var(--ochre-deep); flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.apl-play { width: 44px; height: 44px; border-radius: 50%; background: var(--ochre-deep); color: var(--paper); }
+.apl-play svg { width: 22px; height: 22px; fill: currentColor; }
+.apl .i-pause { display: none; }
+.apl.playing .i-play { display: none; }
+.apl.playing .i-pause { display: block; }
+.apl-close { width: 36px; height: 44px; font-size: 22px; color: var(--tx-soft); }
+.apl-mid { flex: 1 1 auto; min-width: 0; }
+.apl-title {
+  font-family: var(--serif); font-size: 13.5px; font-weight: 600; color: var(--tx);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.apl-seek {
+  width: 100%; margin: 3px 0 0; height: 20px; -webkit-appearance: none; appearance: none;
+  background: transparent;
+}
+.apl-seek::-webkit-slider-runnable-track { height: 3px; background: var(--line); border-radius: 2px; }
+.apl-seek::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px;
+  border-radius: 50%; background: var(--ochre-deep); border: 0;
+}
+.apl-time {
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: 11px; color: var(--tx-faint); font-variant-numeric: tabular-nums;
+}
+.apl-by { flex: 1 1 auto; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Make room for the docked player */
+html.has-appnav.has-apl body { padding-bottom: 136px; }
+html.has-appnav.has-apl #toTop { bottom: 146px; }
+
+/* ---- 12. நூற்பா highlighting while a recitation plays ------------------- */
+.nurpa.reciting {
+  background: rgba(176,122,44,.10);
+  box-shadow: inset 4px 0 0 var(--ochre);
+  border-radius: 6px;
+  transition: background .25s;
+}
+html[data-theme="dark"] .nurpa.reciting { background: rgba(210,164,94,.13); }
+/* a cued card's ▶ is solid; an uncued one is hollow, so you can see coverage */
+.rec-btn { opacity: .55; }
+.rec-btn.cued { opacity: 1; color: var(--ochre-deep); }
+/* marking mode */
+.apl-mark, .apl-export {
+  appearance: none; -webkit-appearance: none; border: 1px solid var(--line);
+  background: none; color: var(--tx-soft); font-family: var(--sans); font-size: 11.5px;
+  padding: 6px 8px; border-radius: 999px; cursor: pointer; flex: 0 0 auto; white-space: nowrap;
+}
+.apl-mark.on { background: var(--teal); color: var(--paper); border-color: var(--teal); }
+.apl-export { display: none; }
+html.marking .apl-export { display: inline-block; }
+html.marking .nurpa .rec-btn { opacity: 1; font-weight: 700; }
+html.marking .nurpa.marked { outline: 2px solid var(--teal); outline-offset: -2px; border-radius: 6px; }
