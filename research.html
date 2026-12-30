@@ -26,16 +26,31 @@
 .reader-card .details{background:#f3f5ef}
 @media(max-width:650px){.reader-card{padding:17px 15px 16px}.reader-verse{font-size:19px;line-height:1.9}.reader-head .badge{margin-left:0}.reader-head{gap:9px}}.sid{font:600 11px 'DM Sans';color:var(--green)}.concept{font-size:11px;color:#89764f;margin-bottom:10px}.verse-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;max-width:920px;margin:5px 0 13px}.verse{font:500 20px/2.05 var(--serif);white-space:pre-line;overflow-wrap:anywhere;color:#252b27;max-width:820px;letter-spacing:.005em}.verse-no{display:none}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px dashed #ddcfaa}.smallbtn{border:1px solid #e0d5b9;background:#fffdf7;border-radius:7px;padding:6px 10px;font-size:10px;cursor:pointer;color:#554a34}.smallbtn:hover{border-color:var(--gold);background:#f6efdc}.sutra-number{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:70px;border:1px solid #b18a46;border-radius:9px;overflow:hidden;background:#f8f1df;color:#76551d;margin-bottom:12px}.sutra-number strong{font:700 24px 'DM Sans';line-height:1.4;padding:2px 15px}.sutra-number span{font-size:9px;background:#8a6528;color:white;width:100%;text-align:center;padding:2px 5px}.sutra-tools{display:flex;gap:6px;float:right}.sutra-tools button{border:1px solid #e1d7c0;border-radius:7px;background:#fbf7eb;color:#6d5934;padding:5px 8px;cursor:pointer}.interpretation{border-top:1px dashed #dfd1aa;margin-top:14px;padding-top:12px;color:#655e50;font-size:13px;line-height:1.9}.interpretation b{color:var(--green);font-weight:600}.smallbtn{border:1px solid var(--line);background:#fafbf7;border-radius:7px;padding:5px 9px;font-size:10px;cursor:pointer}.details{margin-top:11px;padding:12px;border-radius:9px;background:#f3f5ef;font-size:12px}.details h4{font:600 13px var(--serif);margin:0 0 5px}.details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 'DM Sans';color:#4a5d52;margin:7px 0}.badge{font-size:10px;border-radius:30px;padding:3px 8px;background:#f5eddc;color:#805e28}.empty,.loading{padding:25px;text-align:center;color:var(--muted);font-size:13px}.pager{display:flex;justify-content:center;gap:8px;margin:18px}.pager button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 13px;font-size:11px}
 @media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}.side{height:auto;position:static}.iyals{grid-template-columns:repeat(2,1fr)}.maincard{padding:15px}.titleline h1{font-size:23px}.verse-row{grid-template-columns:minmax(0,1fr) 32px;gap:12px;max-width:100%}.verse{max-width:100%}}@media(max-width:480px){.iyals{grid-template-columns:1fr}.searchbar{grid-template-columns:1fr}.verse{font-size:17px;line-height:1.95}.verse-row{grid-template-columns:minmax(0,1fr);gap:8px}.sutra{padding:16px 14px}.sutra-number{min-width:62px}.sutra-tools{gap:4px}}
+
+.quiz-panel{margin:14px 0 18px;padding:16px 18px;border:1px solid #d9cda9;border-left:4px solid #b78b3e;border-radius:12px;background:linear-gradient(120deg,#fffdf6,#f6f3e8);color:#23352e}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quiz-title{font:700 18px var(--serif);margin:0}.quiz-sub{font:12px var(--sans);color:#66746d;margin-top:4px}
+.quiz-btn,.quiz-option{border:1px solid #cfc7b4;background:#fffdf8;color:#1d4b40;border-radius:9px;padding:9px 13px;cursor:pointer;font:600 13px var(--sans)}
+.quiz-btn.primary{background:#195447;color:white;border-color:#195447}.quiz-btn:disabled{opacity:.5;cursor:not-allowed}
+.quiz-game{margin-top:14px;padding-top:14px;border-top:1px solid #e4dcc8}.quiz-progress{height:6px;background:#e5e1d5;border-radius:8px;overflow:hidden;margin:9px 0 14px}.quiz-progress>span{display:block;height:100%;background:#b48a3c}
+.quiz-question{font:600 17px/1.65 var(--serif);white-space:pre-line;margin:12px 0}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quiz-option{text-align:left;line-height:1.5;color:#283a34}.quiz-option:hover:not(:disabled){border-color:#b48a3c;background:#fff8e9}.quiz-option.correct{background:#e8f3e9;border-color:#6a9a70;color:#174b28}.quiz-option.wrong{background:#fae9e5;border-color:#c97969;color:#7d2e24}
+.quiz-feedback{margin-top:12px;padding:11px 13px;border-radius:8px;background:#f0f2eb;font:13px/1.65 var(--sans);white-space:pre-line}.quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.quiz-score{font:700 15px var(--sans);color:#195447}
+@media(max-width:650px){.quiz-options{grid-template-columns:1fr}.quiz-panel{padding:13px}}
 </style></head><body>
 <header><nav class="nav"><a class="logo" href="index.html">தொ</a><div><strong>ஆய்வு வாசிப்பகம்</strong><small>TEXT · COMMENTARY · COMPUTATIONAL RULES</small></div><a class="back" href="index.html">← முகப்புக்குத் திரும்பு</a></nav></header>
 <div class="layout"><aside class="side"><h2>அதிகாரம் / இயல்</h2><div class="booktabs" id="books"><button data-book="ezhuthu" class="active">1. எழுத்ததிகாரம்</button><button data-book="sol">2. சொல்லதிகாரம்</button><button data-book="porul">3. பொருளதிகாரம்</button></div><label for="iyalFilter">இயல்களை வடிகட்டுக</label><input id="iyalFilter" placeholder="இயல் பெயர்..."><div class="iyals" id="iyals"></div><div style="border-top:1px solid var(--line);margin-top:15px;padding-top:12px;font-size:10px;color:var(--muted)">தரவு நிலை: GitHub JSON கோப்புகள்<br>உரை அடுக்குகள்: தனித்தனியாகச் சேர்க்கப்படும்</div></aside>
 <main class="maincard"><div class="crumb">முகப்பு / ஆய்வு வாசிப்பகம் / <span id="crumbBook">எழுத்ததிகாரம்</span></div><div class="titleline"><div><h1 id="pageTitle">இயலைத் தேர்ந்தெடுக்கவும்</h1><div class="meta" id="pageMeta">மூல நூற்பா · கருத்து · கணினிசார் விதி</div></div><span class="badge">ஆதாரம்சார் வாசிப்பு</span></div>
+<section class="quiz-panel" id="quizPanel" aria-live="polite"><div class="quiz-head"><div><h2 class="quiz-title">தமிழ் மரபுசார் விளையாட்டு வினாடி வினா</h2><div class="quiz-sub">இயலுக்கான 20 வினாக்கள் · கலப்பு சிரமநிலை</div></div><button class="quiz-btn primary" id="quizStart" type="button">விளையாட்டைத் தொடங்கு</button></div><div id="quizGame" class="quiz-game" hidden></div></section>
 <div class="tabs" id="tabs"><button class="active" data-view="sutras">மூல நூற்பாக்கள்</button><button data-view="commentaries">உரையாசிரியர் அடுக்கு</button><button data-view="rules">கணினிசார் விதிகள்</button><button data-view="lexicon">கருத்துகள் / சொற்கள்</button></div>
 <div class="searchbar"><input id="query" placeholder="நூற்பா எண், மூலச்சொல், கருத்து அல்லது விதிவகை தேடுக..."><button id="clear">அழிக்க</button></div><div class="results" id="results"><div class="empty">இடப்புறம் ஓர் இயலைத் தேர்ந்தெடுக்கவும்.</div></div><div class="pager" id="pager"></div>
 </main></div>
 <script>
 const BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/tolkappiyam_ezhuthathikaram_porulathikaram_sollathikaram_linebreaks/';
 const URAI_BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/data/tolkappiyam_ezhuthathikaram_porulathikaram_sollathikaram_Uraikal/tolkappiyam_ezhuthathikaram_9_iyals_naccinarkkiniyar/';
+const QUIZ_BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/quiz/tolkappiyam_27_iyal_vinadi_vina/';
 const books={
  ezhuthu:{name:'எழுத்ததிகாரம்',prefix:'tolkappiyam_ezhuthathikaram_iyal',items:[['நூல் மரபு','01'],['மொழி மரபு','02'],['பிறப்பியல்','03'],['புணரியல்','04'],['தொகை மரபு','05'],['உருபியல்','06'],['உயிர்மயங்கியல்','07'],['புள்ளிமயங்கியல்','08'],['குற்றியலுகரப் புணரியல்','09']]},
  sol:{name:'சொல்லதிகாரம்',prefix:'tolkappiyam_sollathikaram_iyal',items:[['கிளவியாக்கம்','01'],['வேற்றுமையியல்','02'],['வேற்றுமைமயங்கியல்','03'],['விளிமரபு','04'],['பெயரியல்','05'],['வினையியல்','06'],['இடையியல்','07'],['உரியியல்','08'],['எச்சவியல்','09']]},
@@ -106,9 +121,66 @@ async function loadIyal(i){
   currentData=d;
   $('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name+(currentBook==='ezhuthu'?' · நச்சினார்க்கினியர் உரை: '+d.commentary_count+'/'+d.sutras.length+' கிடைக்கிறது':'');
   renderResults();
+  await loadIyalQuiz();
  }
  catch(e){$('pageMeta').textContent='தரவு கிடைக்கவில்லை';$('results').innerHTML='<div class="empty">இந்த இயலுக்கான JSON கோப்பை ஏற்ற இயலவில்லை.<br><small>'+esc(e.message)+'</small><br><a href="https://github.com/neyakkoot/tolkappiyam-knowledge-commons/tree/main/data" target="_blank">தரவுக் கோப்பகத்தைத் திற</a></div>';}
 }
+
+let currentQuiz=null,quizOrder=[],quizIndex=0,quizScore=0,quizAnswered=false;
+const quizPrefixes={ezhuthu:'tolkappiyam_ezhuthathikaram',sol:'tolkappiyam_sollathikaram',porul:'tolkappiyam_porulathikaram'};
+async function loadIyalQuiz(){
+ const panel=$('quizPanel'),game=$('quizGame'),start=$('quizStart');
+ panel.hidden=false;game.hidden=true;start.disabled=true;start.textContent='வினாடி வினா ஏற்றப்படுகிறது…';
+ const file=quizPrefixes[currentBook]+'_iyal'+String(currentIyal+1).padStart(2,'0')+'_quiz.json';
+ try{
+  const response=await fetch(QUIZ_BASE+file);
+  if(!response.ok)throw new Error('HTTP '+response.status+' · '+file);
+  const data=await response.json();
+  if(!Array.isArray(data.questions)||data.questions.length!==20)throw new Error('இந்த இயலின் வினாக்கள் 20 ஆக இல்லை.');
+  if(data.questions.some(q=>!Array.isArray(q.options)||q.options.length!==4||!Array.isArray(q.correctValues)||q.correctValues.length!==1))throw new Error('வினா அமைப்பில் சரிபார்க்க வேண்டிய பிழை உள்ளது.');
+  currentQuiz=data;start.disabled=false;start.textContent='விளையாட்டைத் தொடங்கு · 20 வினாக்கள்';
+  start.onclick=beginIyalQuiz;
+ }catch(err){
+  currentQuiz=null;start.disabled=true;start.textContent='வினாடி வினா கிடைக்கவில்லை';
+  game.hidden=false;game.innerHTML='<div class="quiz-feedback">இந்த இயலுக்கான வினாடி வினா தரவை ஏற்ற முடியவில்லை. '+esc(err.message)+'</div>';
+ }
+}
+function beginIyalQuiz(){
+ if(!currentQuiz)return;
+ quizOrder=currentQuiz.questions.map((_,i)=>i);quizIndex=0;quizScore=0;quizAnswered=false;
+ $('quizGame').hidden=false;$('quizStart').textContent='மீண்டும் தொடங்கு';renderIyalQuizQuestion();
+}
+function renderIyalQuizQuestion(){
+ const q=currentQuiz.questions[quizOrder[quizIndex]],game=$('quizGame');
+ quizAnswered=false;
+ const progress=Math.round(quizIndex/currentQuiz.questions.length*100);
+ game.innerHTML='<div class="quiz-sub">வினா '+(quizIndex+1)+' / '+currentQuiz.questions.length+' · '+esc(q.difficulty||'கலப்பு நிலை')+'</div><div class="quiz-progress"><span style="width:'+progress+'%"></span></div><div class="quiz-question">'+esc(q.question)+'</div><div class="quiz-options">'+q.options.map((o,i)=>'<button type="button" class="quiz-option" data-option="'+esc(o.value)+'"><b>'+String.fromCharCode(அ+ i)+'</b> · '+esc(o.label)+'</button>').join('')+'</div><div id="quizFeedback"></div><div class="quiz-footer"><span class="quiz-score">மதிப்பெண்: '+quizScore+' / '+quizIndex+'</span><button class="quiz-btn primary" id="quizNext" type="button" disabled>'+(quizIndex===currentQuiz.questions.length-1?'முடிவைக் காண்க':'அடுத்த வினா')+'</button></div>';
+ game.querySelectorAll('[data-option]').forEach(btn=>btn.onclick=()=>answerIyalQuiz(btn.dataset.option));
+ $('quizNext').onclick=nextIyalQuiz;
+}
+function answerIyalQuiz(value){
+ if(quizAnswered)return;quizAnswered=true;
+ const q=currentQuiz.questions[quizOrder[quizIndex]],correct=q.correctValues[0],ok=value===correct;
+ if(ok)quizScore++;
+ q.options.forEach(o=>{
+  const b=$('quizGame').querySelector('[data-option="'+CSS.escape(o.value)+'"]');
+  if(!b)return;b.disabled=true;
+  if(o.value===correct)b.classList.add('correct');
+  else if(o.value===value)b.classList.add('wrong');
+ });
+ const selected=q.options.find(o=>o.value===value),explain=q.explanation||'';
+ $('quizFeedback').innerHTML='<div class="quiz-feedback"><b>'+(ok?'சரியான விடை!':'முயற்சி நன்று!')+'</b><br>சரியான விடை: '+esc(q.options.find(o=>o.value===correct)?.label||correct)+'<br>'+esc(explain)+(selected?.feedback?'<br>'+esc(selected.feedback):'')+'</div>';
+ $('quizGame').querySelector('.quiz-score').textContent='மதிப்பெண்: '+quizScore+' / '+(quizIndex+1);
+ $('quizNext').disabled=false;
+}
+function nextIyalQuiz(){
+ if(!quizAnswered)return;
+ if(quizIndex<currentQuiz.questions.length-1){quizIndex++;renderIyalQuizQuestion();return;}
+ const total=currentQuiz.questions.length,percent=Math.round(quizScore/total*100);
+ $('quizGame').innerHTML='<div class="quiz-sub">விளையாட்டு நிறைவு</div><h3 class="quiz-title">உங்கள் மதிப்பெண்: '+quizScore+' / '+total+'</h3><div class="quiz-progress"><span style="width:'+percent+'%"></span></div><p>சரியான விடைகள்: '+percent+'%</p><button class="quiz-btn primary" id="quizAgain">மீண்டும் விளையாடு</button>';
+ $('quizAgain').onclick=beginIyalQuiz;
+}
+
 function renderResults(){
  const q=$('query').value.trim().toLocaleLowerCase('ta');
  const arr=currentData?.sutras||[];
