@@ -35,6 +35,7 @@
 </main></div>
 <script>
 const BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/tolkappiyam_ezhuthathikaram_porulathikaram_sollathikaram_linebreaks/';
+const URAI_BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/data/tolkappiyam_ezhuthathikaram_porulathikaram_sollathikaram_Uraikal/tolkappiyam_ezhuthathikaram_9_iyals_naccinarkkiniyar/';
 const books={
  ezhuthu:{name:'எழுத்ததிகாரம்',prefix:'tolkappiyam_ezhuthathikaram_iyal',items:[['நூல் மரபு','01'],['மொழி மரபு','02'],['பிறப்பியல்','03'],['புணரியல்','04'],['தொகை மரபு','05'],['உருபியல்','06'],['உயிர்மயங்கியல்','07'],['புள்ளிமயங்கியல்','08'],['குற்றியலுகரப் புணரியல்','09']]},
  sol:{name:'சொல்லதிகாரம்',prefix:'tolkappiyam_sollathikaram_iyal',items:[['கிளவியாக்கம்','01'],['வேற்றுமையியல்','02'],['வேற்றுமைமயங்கியல்','03'],['விளிமரபு','04'],['பெயரியல்','05'],['வினையியல்','06'],['இடையியல்','07'],['உரியியல்','08'],['எச்சவியல்','09']]},
@@ -48,7 +49,10 @@ const slugs={
 const ezNames=['noolmarabu','mozhi_mરabu','pirappiyal','punariyal','thogaimarabu','urubiyal','uyirmayangiyal','pullimayangiyal','kutriyalugarappunariyal'];
 const ezCanonical=['noolmarabu','mozhimarabu','pirappiyal','punariyal','thogaimarabu','urubiyal','uyirmayangiyal','pullimayangiyal','kutriyalugarappunariyal'];
 const filename=(book,i)=>{
- const p=books[book].prefix, no=String(i+1).padStart(2,'0');
+ const no=String(i+1).padStart(2,'0');
+ if(book==='porul' && i===0)return 'tolkappiyam_porulathikaram_iyal01_akathinaiyiyal_naccinarkkiniyar.json';
+ if(book==='porul' && i===1)return 'tolkappiyam_porulathikaram_iyal02_purathinaiyiyal_naccinarkkiniyar.json';
+ const p=books[book].prefix;
  if(book==='ezhuthu')return p+no+'_computational_linebreaks.json';
  const slug=slugs[book][i];
  return p+no+'_'+slug+'_computational_linebreaks.json';
@@ -64,7 +68,7 @@ function renderIyal(){
 async function loadIyal(i){
  currentIyal=i;currentData=null;page=1;renderIyal();$('pageTitle').textContent=books[currentBook].items[i][0];$('pageMeta').textContent='தரவு ஏற்றப்படுகிறது…';$('results').innerHTML='<div class="loading">GitHub தரவு ஏற்றப்படுகிறது…</div>';
  const file=filename(currentBook,i);
- try{const res=await fetch(BASE+file);if(!res.ok)throw new Error('HTTP '+res.status+' · '+file);const d=await res.json();currentData=d;$('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name;renderResults();}
+ try{const res=await fetch((currentBook==='porul' && currentIyal<2 ? URAI_BASE : BASE)+file);if(!res.ok)throw new Error('HTTP '+res.status+' · '+file);const d=await res.json();currentData=d;$('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name;renderResults();}
  catch(e){$('pageMeta').textContent='தரவு கிடைக்கவில்லை';$('results').innerHTML='<div class="empty">இந்த இயலுக்கான JSON கோப்பை ஏற்ற இயலவில்லை.<br><small>'+esc(e.message)+'</small><br><a href="https://github.com/neyakkoot/tolkappiyam-knowledge-commons/tree/main/data" target="_blank">தரவுக் கோப்பகத்தைத் திற</a></div>';}
 }
 function renderResults(){
@@ -82,8 +86,9 @@ function renderResults(){
  document.querySelectorAll('.toggle').forEach(b=>b.onclick=()=>{const el=$(b.dataset.target);el.hidden=!el.hidden;b.textContent=el.hidden?'விவரங்களைக் காண்க':'விவரங்களை மறைக்க';});
 }
 function sutraCard(s){
+ const rawComment=s.commentary_naccinarkkiniyar||'';
  const comments=s.commentaries||s.commentary||[];
- const commentHtml=Array.isArray(comments)&&comments.length?comments.map(c=>'<div class="details"><h4>'+esc(c.commentator||c.author||'உரையாசிரியர்')+'</h4>'+esc(c.text||c.content||'')+'</div>').join(''):'<div class="details">இந்த நூற்பாவுக்கான உரையாசிரியர் தரவு இன்னும் சேர்க்கப்படவில்லை. உரையாசிரியர் பெயர், பதிப்பு, பக்கம், உரை, உரிமம் ஆகிய விவரங்களுடன் பின்னர் இணைக்கப்படும்.</div>';
+ const commentHtml=rawComment?'<div class="details"><h4>நச்சினார்க்கினியர் உரை</h4><div class="commentary-text">'+esc(rawComment)+'</div></div>':(Array.isArray(comments)&&comments.length?comments.map(c=>'<div class="details"><h4>'+esc(c.commentator||c.author||'உரையாசிரியர்')+'</h4>'+esc(c.text||c.content||'')+'</div>').join(''):'<div class="details">இந்த நூற்பாவுக்கான உரையாசிரியர் தரவு இன்னும் சேர்க்கப்படவில்லை.</div>');
  const rule=s.formal_rule||{};
  const interpretation=s.interpretation_ta||'தனிப்பட்ட விளக்கம் இன்னும் சேர்க்கப்படவில்லை.';
  const lines=Array.isArray(s.source_lines)&&s.source_lines.length?s.source_lines:String(s.source_text||'').split(/\\r?\\n/);
