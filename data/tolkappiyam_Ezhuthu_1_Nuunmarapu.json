@@ -1,0 +1,573 @@
+{
+  "schema_name": "Tolkappiyam_Computational_Grammar",
+  "schema_version": "1.0.0",
+  "language": "ta",
+  "work": "தொல்காப்பியம்",
+  "adhikaram": "எழுத்ததிகாரம்",
+  "iyal": {
+    "number": 1,
+    "name": "நூல் மரபு"
+  },
+  "design_principle": "தொல்காப்பிய விதிகளை கணினி நிரலாக்கத்தில் பயன்படுத்தக்கூடிய தரவு-விதி அமைப்பாகப் பிரதிநிதித்துவப்படுத்துதல். மூல நூற்பா, விளக்கம், கட்டமைக்கப்பட்ட விதி ஆகியவை தனித்தனியாகப் பாதுகாக்கப்படுகின்றன.",
+  "rule_schema": {
+    "id": "அதிகாரம்-இயல்-நூற்பா அடையாளம்",
+    "number": "நூற்பா எண்",
+    "concept": "இலக்கணக் கருத்து",
+    "type": "விதி வகை",
+    "source_text": "மூல நூற்பா",
+    "interpretation_ta": "சுருக்கமான விளக்கம்",
+    "formal_rule": "கணினி வாசிக்கக்கூடிய அளவுருக்கள்",
+    "confidence": "high | medium | needs_commentary"
+  },
+  "sutras": [
+    {
+      "id": "E-NM-001",
+      "number": 1,
+      "concept": "எழுத்துத் தொகை",
+      "type": "inventory",
+      "source_text": "எழுத்து எனப்படுப அகரம் முதல் னகர இறுவாய் முப்பஃது என்ப சார்ந்துவரல் மரபின் மூன்று அலங்கடையே.",
+      "interpretation_ta": "தமிழ் அடிப்படை எழுத்துகள் முப்பது.",
+      "formal_rule": {
+        "count": 30,
+        "start": "அ",
+        "end": "ன",
+        "excludes": [
+          "குற்றியலிகரம்",
+          "குற்றியலுகரம்",
+          "ஆய்தம்"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-002",
+      "number": 2,
+      "concept": "சார்பெழுத்துகள்",
+      "type": "inventory_extension",
+      "source_text": "அவைதாம், குற்றியலிகரம் குற்றியலுகரம் ஆய்தம் என்ற முப்பாற்புள்ளியும் எழுத்தோ ரன்ன.",
+      "interpretation_ta": "குற்றியலிகரம், குற்றியலுகரம், ஆய்தம் ஆகிய மூன்றும் சார்பெழுத்து வகைகள்.",
+      "formal_rule": {
+        "items": [
+          "குற்றியலிகரம்",
+          "குற்றியலுகரம்",
+          "ஆய்தம்"
+        ],
+        "count": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-003",
+      "number": 3,
+      "concept": "குற்றெழுத்து",
+      "type": "classification",
+      "source_text": "அவற்றுள், அ இ உ எ ஒ என்னும் அப்பால் ஐந்தும் ஓர்அளபு இசைக்கும் குற்றெழுத்து என்ப.",
+      "interpretation_ta": "அ இ உ எ ஒ ஆகிய ஐந்தும் ஓர் மாத்திரை பெறும்.",
+      "formal_rule": {
+        "letters": [
+          "அ",
+          "இ",
+          "உ",
+          "எ",
+          "ஒ"
+        ],
+        "class": "குற்றெழுத்து",
+        "matra": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-004",
+      "number": 4,
+      "concept": "நெட்டெழுத்து",
+      "type": "classification",
+      "source_text": "ஆ ஈ ஊ ஏ ஐ ஓ ஔ என்னும் அப்பால் ஏழும் ஈரளபு இசைக்கும் நெட்டெழுத்து என்ப.",
+      "interpretation_ta": "ஆ ஈ ஊ ஏ ஐ ஓ ஔ ஆகிய ஏழும் இரண்டு மாத்திரை பெறும்.",
+      "formal_rule": {
+        "letters": [
+          "ஆ",
+          "ஈ",
+          "ஊ",
+          "ஏ",
+          "ஐ",
+          "ஓ",
+          "ஔ"
+        ],
+        "class": "நெட்டெழுத்து",
+        "matra": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-005",
+      "number": 5,
+      "concept": "மாத்திரை வரம்பு",
+      "type": "constraint",
+      "source_text": "மூவளபு இசைத்தல் ஓரெழுத்து இன்றே.",
+      "interpretation_ta": "தனியொரு எழுத்து மூன்று மாத்திரை பெறாது.",
+      "formal_rule": {
+        "max_single_letter_matra": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-006",
+      "number": 6,
+      "concept": "ஒலிநீட்டம்",
+      "type": "transformation",
+      "source_text": "நீட்டம் வேண்டின் அவ்வளபு உடைய கூட்டி எழூஉதல் என்மனார் புலவர்.",
+      "interpretation_ta": "ஒலியை நீட்டிக்க உரிய அளபுடைய கூறுகளைச் சேர்த்தல் வேண்டும்.",
+      "formal_rule": {
+        "operation": "combine",
+        "purpose": "ஒலிநீட்டம்"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-007",
+      "number": 7,
+      "concept": "மாத்திரை அளவீடு",
+      "type": "measurement",
+      "source_text": "கண் இமை நொடிஎன அவ்வே மாத்திரை நுண்ணிதின் உணர்ந்தோர் கண்ட ஆறே.",
+      "interpretation_ta": "கண் இமைத்தல் அல்லது நொடி போன்ற நுண்கால அளவால் மாத்திரை உணரப்படுகிறது.",
+      "formal_rule": {
+        "unit": "மாத்திரை",
+        "references": [
+          "கண் இமைத்தல்",
+          "நொடி"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-008",
+      "number": 8,
+      "concept": "உயிரெழுத்து",
+      "type": "classification",
+      "source_text": "ஔகார இறுவாய்ப் பன்னீர் எழுத்தும் உயிரென மொழிப.",
+      "interpretation_ta": "ஔ இறுதியாக அமைந்த பன்னிரண்டு எழுத்துகள் உயிரெழுத்துகள்.",
+      "formal_rule": {
+        "class": "உயிரெழுத்து",
+        "count": 12,
+        "sequence_end": "ஔ"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-009",
+      "number": 9,
+      "concept": "மெய்யெழுத்து",
+      "type": "classification",
+      "source_text": "னகார இறுவாய்ப் பதினெண் எழுத்தும் மெய்என மொழிப.",
+      "interpretation_ta": "ன இறுதியாக அமைந்த பதினெட்டு எழுத்துகள் மெய்யெழுத்துகள்.",
+      "formal_rule": {
+        "class": "மெய்யெழுத்து",
+        "count": 18,
+        "sequence_end": "ன"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-010",
+      "number": 10,
+      "concept": "உயிரின் இயல்பு",
+      "type": "invariant",
+      "source_text": "மெய்யொடு இயையினும் உயிர்இயல் திரியா.",
+      "interpretation_ta": "மெய்யுடன் இணைந்தாலும் உயிரின் இயல்பு மாறாது.",
+      "formal_rule": {
+        "subject": "உயிரெழுத்து",
+        "context": "மெய்யுடன் இணைதல்",
+        "preserve": "உயிரின் இயல்பு"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-011",
+      "number": 11,
+      "concept": "மெய்யின் மாத்திரை",
+      "type": "classification",
+      "source_text": "மெய்யின் அளபே அரைஎன மொழிப.",
+      "interpretation_ta": "மெய்யெழுத்து அரை மாத்திரை பெறும்.",
+      "formal_rule": {
+        "class": "மெய்யெழுத்து",
+        "matra": 0.5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-012",
+      "number": 12,
+      "concept": "மாத்திரை வேறுபாடு",
+      "type": "needs_commentary",
+      "source_text": "அவ்வியல் நிலையும் ஏனை மூன்றே.",
+      "interpretation_ta": "முன்னர் சுட்டிய இயல்புகளுக்கு அப்பால் மூன்று நிலைகள் குறிப்பிடப்படுகின்றன.",
+      "formal_rule": {
+        "note": "சுட்டுப்பொருளை உரையாசிரியர் விளக்கத்துடன் உறுதிப்படுத்த வேண்டும்."
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "E-NM-013",
+      "number": 13,
+      "concept": "மகரக் குறுக்கம்",
+      "type": "contextual_phonetic",
+      "source_text": "அரை அளபு குறுகல் மகரம் உடைத்தே இசையிடன் அருகும் தெரியும் காலை.",
+      "interpretation_ta": "இசைச் சூழலில் மகரம் அரை மாத்திரையிலிருந்து குறுகலாம்.",
+      "formal_rule": {
+        "letter": "ம",
+        "base_matra": 0.5,
+        "operation": "குறுகல்",
+        "condition": "இசைச் சூழல்"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-014",
+      "number": 14,
+      "concept": "புள்ளிக் குறியீடு",
+      "type": "orthography",
+      "source_text": "உட்பெறு புள்ளி உரு ஆகும்மே.",
+      "interpretation_ta": "புள்ளி மெய்யெழுத்தின் குறியீட்டு வடிவமாக அமைகிறது.",
+      "formal_rule": {
+        "marker": "்",
+        "function": "மெய்யைக் குறித்தல்"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-015",
+      "number": 15,
+      "concept": "மெய்யெழுத்து வடிவம்",
+      "type": "orthography",
+      "source_text": "மெய்யின் இயற்கை புள்ளியொடு நிலையல்.",
+      "interpretation_ta": "மெய்யெழுத்து இயல்பாகப் புள்ளியுடன் நிற்கும்.",
+      "formal_rule": {
+        "class": "மெய்யெழுத்து",
+        "required_marker": "்"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-016",
+      "number": 16,
+      "concept": "எகர ஒகர விதிவிலக்கு",
+      "type": "exception",
+      "source_text": "எகர ஒகரத்து இயற்கையும் அற்றே.",
+      "interpretation_ta": "எ, ஒ ஆகியவற்றின் இயல்பு முந்தைய புள்ளி விதியிலிருந்து வேறுபடுகிறது.",
+      "formal_rule": {
+        "letters": [
+          "எ",
+          "ஒ"
+        ],
+        "note": "விதிவிலக்கின் முழு வரம்பை உரையுடன் உறுதிப்படுத்த வேண்டும்."
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "E-NM-017",
+      "number": 17,
+      "concept": "உயிர்மெய் உருவாக்கம்",
+      "type": "composition",
+      "source_text": "புள்ளி இல்லா எல்லா மெய்யும் உருஉரு ஆகி அகரமொடு உயிர்த்தலும் ஏனை உயிரொடு உருவுதிரிந்து உயிர்த்தலும் ஆயீர்இயல உயிர்த்தல் ஆறே.",
+      "interpretation_ta": "புள்ளியற்ற மெய் அகரத்துடனும் பிற உயிர்களுடனும் இணைந்து உயிர்மெய் வடிவங்களை உருவாக்கும்.",
+      "formal_rule": {
+        "base": "மெய்யெழுத்து",
+        "combine_with": "உயிரெழுத்து",
+        "result": "உயிர்மெய்",
+        "modes": [
+          "அகர இணைவு",
+          "பிற உயிர் இணைவு"
+        ]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "E-NM-018",
+      "number": 18,
+      "concept": "உயிர்மெய் உருவாக்கம்",
+      "type": "composition",
+      "source_text": "மெய்யின் வழியது உயிர்தோன்று நிலையே.",
+      "interpretation_ta": "மெய்யை அடிப்படையாகக் கொண்டு உயிர் இணையும் போது உயிர்மெய் தோன்றும்.",
+      "formal_rule": {
+        "base": "மெய்யெழுத்து",
+        "operation": "உயிர் இணைத்தல்",
+        "result": "உயிர்மெய்"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-019",
+      "number": 19,
+      "concept": "வல்லினம்",
+      "type": "classification",
+      "source_text": "வல்லெழுத்து என்ப க ச ட த ப ற.",
+      "interpretation_ta": "க ச ட த ப ற ஆகிய ஆறும் வல்லெழுத்துகள்.",
+      "formal_rule": {
+        "class": "வல்லினம்",
+        "letters": [
+          "க",
+          "ச",
+          "ட",
+          "த",
+          "ப",
+          "ற"
+        ],
+        "count": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-020",
+      "number": 20,
+      "concept": "மெல்லினம்",
+      "type": "classification",
+      "source_text": "மெல்லெழுத்து என்ப ங ஞ ண ந ம ன.",
+      "interpretation_ta": "ங ஞ ண ந ம ன ஆகிய ஆறும் மெல்லெழுத்துகள்.",
+      "formal_rule": {
+        "class": "மெல்லினம்",
+        "letters": [
+          "ங",
+          "ஞ",
+          "ண",
+          "ந",
+          "ம",
+          "ன"
+        ],
+        "count": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-021",
+      "number": 21,
+      "concept": "இடையினம்",
+      "type": "classification",
+      "source_text": "இடையெழுத்து என்ப ய ர ல வ ழ ள.",
+      "interpretation_ta": "ய ர ல வ ழ ள ஆகிய ஆறும் இடையெழுத்துகள்.",
+      "formal_rule": {
+        "class": "இடையினம்",
+        "letters": [
+          "ய",
+          "ர",
+          "ல",
+          "வ",
+          "ழ",
+          "ள"
+        ],
+        "count": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-022",
+      "number": 22,
+      "concept": "மெய்ம்மயக்க வகைப்பாடு",
+      "type": "dependency",
+      "source_text": "அம்மூ ஆறும் வழங்கியல் மருங்கின் மெய்ம்மயக்கு உடனிலை தெரியுங் காலை.",
+      "interpretation_ta": "மூன்று மெய் வகைப்பாடுகளும் மெய்ம்மயக்க நிலைகளை அறிய உதவும்.",
+      "formal_rule": {
+        "depends_on": [
+          "வல்லினம்",
+          "மெல்லினம்",
+          "இடையினம்"
+        ],
+        "domain": "மெய்ம்மயக்கம்"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "E-NM-023",
+      "number": 23,
+      "concept": "மெய்ம்மயக்க விதி",
+      "type": "phonotactic",
+      "source_text": "ட ற ல ள என்னும் புள்ளிமுன்னர் க ச ப என்னும் மூவெழுத்து உரிய.",
+      "interpretation_ta": "ட ற ல ள ஆகியவற்றின் முன் க ச ப வரலாம்.",
+      "formal_rule": {
+        "before": [
+          "ட",
+          "ற",
+          "ல",
+          "ள"
+        ],
+        "allowed_after": [
+          "க",
+          "ச",
+          "ப"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-024",
+      "number": 24,
+      "concept": "மெய்ம்மயக்க விதி",
+      "type": "phonotactic",
+      "source_text": "அவற்றுள், லளஃகான் முன்னர் ய வவும் தோன்றும்.",
+      "interpretation_ta": "ல ள ஆகியவற்றின் முன் ய வ ஆகியவையும் தோன்றலாம்.",
+      "formal_rule": {
+        "before": [
+          "ல",
+          "ள"
+        ],
+        "allowed_after": [
+          "ய",
+          "வ"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-025",
+      "number": 25,
+      "concept": "ஒத்த மெய் அமைவு",
+      "type": "phonotactic",
+      "source_text": "ங ஞ ண ந ம ன எனும் புள்ளி முன்னர் தம்தம் இசைகள் ஒத்தன நிலையே.",
+      "interpretation_ta": "ங ஞ ண ந ம ன ஆகியவற்றின் முன் ஒத்த ஒலியமைப்புடைய மெய்கள் அமையும்.",
+      "formal_rule": {
+        "class": "மெல்லினம்",
+        "principle": "ஒத்த ஒலியமைப்பு"
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "E-NM-026",
+      "number": 26,
+      "concept": "மெய்ம்மயக்க விதி",
+      "type": "phonotactic",
+      "source_text": "அவற்றுள், ண னஃகான் முன்னர் க ச ஞ ப ம ய வ ஏழும் உரிய.",
+      "interpretation_ta": "ண ன ஆகியவற்றின் முன் க ச ஞ ப ம ய வ வரலாம்.",
+      "formal_rule": {
+        "before": [
+          "ண",
+          "ன"
+        ],
+        "allowed_after": [
+          "க",
+          "ச",
+          "ஞ",
+          "ப",
+          "ம",
+          "ய",
+          "வ"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-027",
+      "number": 27,
+      "concept": "மெய்ம்மயக்கக் கட்டுப்பாடு",
+      "type": "phonotactic_constraint",
+      "source_text": "ஞ ந ம வ என்னும் புள்ளி முன்னர் யஃகான் நிற்றல் மெய் பெற்றன்றே.",
+      "interpretation_ta": "ஞ ந ம வ ஆகியவற்றின் முன் யகரம் நிற்கும் அமைப்பு வரையறுக்கப்படுகிறது.",
+      "formal_rule": {
+        "before": [
+          "ஞ",
+          "ந",
+          "ம",
+          "வ"
+        ],
+        "restricted": "ய",
+        "note": "விதியின் துல்லியமான எதிர்மறை/நேர்மறை வரம்பை உரையுடன் உறுதிப்படுத்த வேண்டும்."
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "E-NM-028",
+      "number": 28,
+      "concept": "மெய்ம்மயக்க விதி",
+      "type": "phonotactic",
+      "source_text": "மஃகான் புள்ளிமுன் வவ்வும் தோன்றும்.",
+      "interpretation_ta": "மகரத்தை அடுத்து வகரம் தோன்றும் அமைப்பு அனுமதிக்கப்படுகிறது.",
+      "formal_rule": {
+        "before": "ம",
+        "allowed_after": "வ"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-029",
+      "number": 29,
+      "concept": "மெய்ம்மயக்க விதி",
+      "type": "needs_commentary",
+      "source_text": "ய ர ழ என்னும் புள்ளி முன்னர் முதலாகு எழுத்து ஙகரமொடு தோன்றும்.",
+      "interpretation_ta": "ய ர ழ ஆகியவற்றுடன் ஙகரம் தொடர்புடைய எழுத்தமைவு சுட்டப்படுகிறது.",
+      "formal_rule": {
+        "letters": [
+          "ய",
+          "ர",
+          "ழ"
+        ],
+        "associated": "ங",
+        "note": "நூற்பாவின் இலக்கண உறவை உரையுடன் துல்லியமாக்க வேண்டும்."
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "E-NM-030",
+      "number": 30,
+      "concept": "மெய் இரட்டிப்பு",
+      "type": "gemination",
+      "source_text": "மெய்ந்நிலை சுட்டின் எல்லா எழுத்தும் தம்முன் தாம் வரூஉம் ர ழ அலங்கடையே.",
+      "interpretation_ta": "மெய் இரட்டிக்கும் நிலையில் ர ழ ஆகியவை விதிவிலக்காகக் குறிப்பிடப்படுகின்றன.",
+      "formal_rule": {
+        "operation": "மெய் இரட்டித்தல்",
+        "exceptions": [
+          "ர",
+          "ழ"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-031",
+      "number": 31,
+      "concept": "சுட்டெழுத்து",
+      "type": "classification",
+      "source_text": "அ இ உ அம்மூன்றும் சுட்டு.",
+      "interpretation_ta": "அ இ உ ஆகிய மூன்றும் சுட்டெழுத்துகள்.",
+      "formal_rule": {
+        "class": "சுட்டெழுத்து",
+        "letters": [
+          "அ",
+          "இ",
+          "உ"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-032",
+      "number": 32,
+      "concept": "வினா எழுத்து",
+      "type": "classification",
+      "source_text": "ஆ ஏ ஓ அம்மூன்றும் வினா.",
+      "interpretation_ta": "ஆ ஏ ஓ ஆகிய மூன்றும் வினா எழுத்துகள்.",
+      "formal_rule": {
+        "class": "வினா எழுத்து",
+        "letters": [
+          "ஆ",
+          "ஏ",
+          "ஓ"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "E-NM-033",
+      "number": 33,
+      "concept": "இசை சார்ந்த ஒலிமாற்றம்",
+      "type": "contextual_phonetic",
+      "source_text": "அளபு இறந்து உயிர்த்தலும் ஒற்று இசை நீடலும் உள என மொழிப இசையொடு சிவணிய நரம்பின் மறைய என்மனார் புலவர்.",
+      "interpretation_ta": "இசைச் சூழலில் மாத்திரை மீறிய ஒலிநீட்டமும் ஒற்று நீட்டமும் நிகழலாம்.",
+      "formal_rule": {
+        "context": "இசை",
+        "phenomena": [
+          "அளபு மீறிய ஒலிநீட்டம்",
+          "ஒற்று இசை நீடல்"
+        ]
+      },
+      "confidence": "medium"
+    }
+  ]
+}
