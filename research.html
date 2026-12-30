@@ -44,7 +44,7 @@
 <div class="layout"><aside class="side"><h2>அதிகாரம் / இயல்</h2><div class="booktabs" id="books"><button data-book="ezhuthu" class="active">1. எழுத்ததிகாரம்</button><button data-book="sol">2. சொல்லதிகாரம்</button><button data-book="porul">3. பொருளதிகாரம்</button></div><label for="iyalFilter">இயல்களை வடிகட்டுக</label><input id="iyalFilter" placeholder="இயல் பெயர்..."><div class="iyals" id="iyals"></div><div style="border-top:1px solid var(--line);margin-top:15px;padding-top:12px;font-size:10px;color:var(--muted)">தரவு நிலை: GitHub JSON கோப்புகள்<br>உரை அடுக்குகள்: தனித்தனியாகச் சேர்க்கப்படும்</div></aside>
 <main class="maincard"><div class="crumb">முகப்பு / ஆய்வு வாசிப்பகம் / <span id="crumbBook">எழுத்ததிகாரம்</span></div><div class="titleline"><div><h1 id="pageTitle">இயலைத் தேர்ந்தெடுக்கவும்</h1><div class="meta" id="pageMeta">மூல நூற்பா · கருத்து · கணினிசார் விதி</div></div><span class="badge">ஆதாரம்சார் வாசிப்பு</span></div>
 <section class="quiz-panel" id="quizPanel" aria-live="polite" hidden><div class="quiz-head"><div><h2 class="quiz-title">தமிழ் மரபுசார் விளையாட்டு வினாடி வினா</h2><div class="quiz-sub">இயலுக்கான 20 வினாக்கள் · கலப்பு சிரமநிலை</div></div><button class="quiz-btn primary" id="quizStart" type="button">விளையாட்டைத் தொடங்கு</button></div><div id="quizGame" class="quiz-game" hidden></div></section>
-<div class="tabs" id="tabs"><button class="active" data-view="sutras">மூல நூற்பாக்கள்</button><button data-view="commentaries">உரையாசிரியர் அடுக்கு</button><button data-view="rules">கணினிசார் விதிகள்</button><button data-view="lexicon">கருத்துகள் / சொற்கள்</button></div>
+<div class="tabs" id="tabs"><button class="active" data-view="sutras">மூல நூற்பாக்கள்</button><button data-view="commentaries">உரையாசிரியர் அடுக்கு</button><button data-view="rules">கணினிசார் விதிகள்</button><button data-view="lexicon">கருத்துகள் / சொற்கள்</button><button data-view="quiz">🎮 விளையாட்டு வினாடி வினா</button></div>
 <div class="searchbar"><input id="query" placeholder="நூற்பா எண், மூலச்சொல், கருத்து அல்லது விதிவகை தேடுக..."><button id="clear">அழிக்க</button></div><div class="results" id="results"><div class="empty">இடப்புறம் ஓர் இயலைத் தேர்ந்தெடுக்கவும்.</div></div><div class="pager" id="pager"></div>
 </main></div>
 <script>
@@ -130,7 +130,7 @@ let currentQuiz=null,quizOrder=[],quizIndex=0,quizScore=0,quizAnswered=false;
 const quizPrefixes={ezhuthu:'tolkappiyam_ezhuthathikaram',sol:'tolkappiyam_sollathikaram',porul:'tolkappiyam_porulathikaram'};
 async function loadIyalQuiz(){
  const panel=$('quizPanel'),game=$('quizGame'),start=$('quizStart');
- panel.hidden=false;game.hidden=true;start.disabled=true;start.textContent='வினாடி வினா ஏற்றப்படுகிறது…';
+ panel.hidden=true;game.hidden=true;start.disabled=true;start.textContent='வினாடி வினா ஏற்றப்படுகிறது…';
  const file=quizPrefixes[currentBook]+'_iyal'+String(currentIyal+1).padStart(2,'0')+'_quiz.json';
  try{
   const response=await fetch(QUIZ_BASE+file);
@@ -212,7 +212,7 @@ $('books').addEventListener('click',e=>{const b=e.target.closest('[data-book]');
 $('query').addEventListener('input',()=>{page=1;if(currentData)renderResults();});
 $('clear').onclick=()=>{$('query').value='';page=1;if(currentData)renderResults();};
 $('iyalFilter').addEventListener('input',()=>{const q=$('iyalFilter').value.toLocaleLowerCase('ta');document.querySelectorAll('.iyalbtn').forEach(b=>b.hidden=!b.textContent.toLocaleLowerCase('ta').includes(q));});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;currentView=b.dataset.view;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));if(currentView==='commentaries'){$('query').placeholder='உரை அடுக்கு தேடல் — உரையாசிரியர் தரவு இணைக்கப்படும்போது செயலில் வரும்';}else if(currentView==='rules'){$('query').placeholder='விதிவகை, கருத்து அல்லது அளவுருவைத் தேடுக';}else if(currentView==='lexicon'){$('query').placeholder='சொல் அல்லது இலக்கணக் கருத்தைத் தேடுக';}else{$('query').placeholder='நூற்பா எண், மூலச்சொல், கருத்து அல்லது விதிவகை தேடுக';}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;currentView=b.dataset.view;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));const quizMode=currentView==='quiz';$('quizPanel').hidden=!quizMode;$('searchbar')?.toggleAttribute('hidden',quizMode);$('query').parentElement.hidden=quizMode;$('results').hidden=quizMode;$('pager').hidden=quizMode;if(quizMode){$('quizGame').hidden=!currentQuiz;$('quizPanel').scrollIntoView({behavior:'smooth',block:'start'});}else{$('query').placeholder=currentView==='commentaries'?'உரை அடுக்கு தேடல் — உரையாசிரியர் தரவு இணைக்கப்படும்போது செயலில் வரும்':currentView==='rules'?'விதிவகை, கருத்து அல்லது அளவுருவைத் தேடுக':currentView==='lexicon'?'சொல் அல்லது இலக்கணக் கருத்தைத் தேடுக':'நூற்பா எண், மூலச்சொல், கருத்து அல்லது விதிவகை தேடுக';}});
 const params=new URLSearchParams(location.search);const requested=params.get('book');if(['ezhuthu','sol','porul'].includes(requested)){currentBook=requested;document.querySelectorAll('#books button').forEach(x=>x.classList.toggle('active',x.dataset.book===requested));}
 renderIyal();
 if(params.get('view')){const b=document.querySelector('[data-view="'+params.get('view')+'"]');if(b)b.click();}
