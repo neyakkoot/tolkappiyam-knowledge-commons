@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ஆய்வு வாசிப்பகம் | தொல்காப்பிய அறிவுக் களஞ்சியம்</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4ed;--paper:#fffefa;--ink:#172722;--muted:#65736c;--line:#dce4dc;--green:#1a5145;--green2:#347767;--gold:#bd8b40;--pale:#edf2e9;--sans:'Noto Sans Tamil','DM Sans',sans-serif;--serif:'Noto Serif Tamil',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7}a{color:inherit;text-decoration:none}button,input,select{font:inherit}header{background:#fffefa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.nav{max-width:1450px;margin:auto;padding:11px 22px;display:flex;align-items:center;gap:12px}.logo{background:var(--green);color:white;border-radius:12px;padding:8px 12px;font:700 20px var(--serif)}.nav strong{font:700 17px var(--serif)}.nav small{display:block;color:var(--muted);font:10px 'DM Sans';letter-spacing:.1em}.nav a.back{margin-left:auto;border:1px solid var(--line);padding:7px 12px;border-radius:8px;font-size:12px}
+.layout{max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:18px}.side,.maincard{background:var(--paper);border:1px solid var(--line);border-radius:14px}.side{padding:16px;height:calc(100vh - 105px);position:sticky;top:82px;overflow:auto}.side h2{font:600 16px var(--serif);margin:5px 0 10px}.side label{font-size:11px;color:var(--muted);display:block;margin:12px 0 4px}.side input,.side select,.searchbar input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:12px}.booktabs{display:grid;gap:6px;margin:10px 0}.booktabs button,.iyalbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;text-align:left;font-size:12px;cursor:pointer}.booktabs button.active,.iyalbtn.active{background:var(--green);color:white;border-color:var(--green)}.iyals{display:grid;gap:5px;margin-top:8px}.iyalbtn{font-size:11px;padding:7px 8px}.count{font-size:10px;color:var(--muted);float:right}
+.maincard{min-height:80vh;padding:22px}.crumb{font-size:11px;color:var(--muted)}.titleline{display:flex;justify-content:space-between;gap:10px;align-items:start;margin:8px 0 15px}.titleline h1{font:600 27px var(--serif);margin:0}.meta{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 11px;font-size:11px;cursor:pointer}.tabs button.active{background:var(--pale);border-color:#b6cabb;color:var(--green);font-weight:700}.searchbar{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}.searchbar button{background:var(--green);color:white;border:0;border-radius:8px;padding:8px 15px;font-size:12px;cursor:pointer}.results{display:grid;gap:10px}.sutra{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.sutratop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.sid{font:600 11px 'DM Sans';color:var(--green)}.concept{font-size:11px;color:var(--muted)}.verse{font:500 17px/2.1 var(--serif);white-space:pre-wrap;color:#292d29}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.smallbtn{border:1px solid var(--line);background:#fafbf7;border-radius:7px;padding:5px 9px;font-size:10px;cursor:pointer}.details{margin-top:11px;padding:12px;border-radius:9px;background:#f3f5ef;font-size:12px}.details h4{font:600 13px var(--serif);margin:0 0 5px}.details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 'DM Sans';color:#4a5d52;margin:7px 0}.badge{font-size:10px;border-radius:30px;padding:3px 8px;background:#f5eddc;color:#805e28}.empty,.loading{padding:25px;text-align:center;color:var(--muted);font-size:13px}.pager{display:flex;justify-content:center;gap:8px;margin:18px}.pager button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 13px;font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}.side{height:auto;position:static}.iyals{grid-template-columns:repeat(2,1fr)}.maincard{padding:15px}.titleline h1{font-size:23px}}@media(max-width:480px){.iyals{grid-template-columns:1fr}.searchbar{grid-template-columns:1fr}.verse{font-size:15px}}
+</style></head><body>
+<header><nav class="nav"><a class="logo" href="index.html">தொ</a><div><strong>ஆய்வு வாசிப்பகம்</strong><small>TEXT · COMMENTARY · COMPUTATIONAL RULES</small></div><a class="back" href="index.html">← முகப்புக்குத் திரும்பு</a></nav></header>
+<div class="layout"><aside class="side"><h2>அதிகாரம் / இயல்</h2><div class="booktabs" id="books"><button data-book="ezhuthu" class="active">1. எழுத்ததிகாரம்</button><button data-book="sol">2. சொல்லதிகாரம்</button><button data-book="porul">3. பொருளதிகாரம்</button></div><label for="iyalFilter">இயல்களை வடிகட்டுக</label><input id="iyalFilter" placeholder="இயல் பெயர்..."><div class="iyals" id="iyals"></div><div style="border-top:1px solid var(--line);margin-top:15px;padding-top:12px;font-size:10px;color:var(--muted)">தரவு நிலை: GitHub JSON கோப்புகள்<br>உரை அடுக்குகள்: தனித்தனியாகச் சேர்க்கப்படும்</div></aside>
+<main class="maincard"><div class="crumb">முகப்பு / ஆய்வு வாசிப்பகம் / <span id="crumbBook">எழுத்ததிகாரம்</span></div><div class="titleline"><div><h1 id="pageTitle">இயலைத் தேர்ந்தெடுக்கவும்</h1><div class="meta" id="pageMeta">மூல நூற்பா · கருத்து · கணினிசார் விதி</div></div><span class="badge">ஆதாரம்சார் வாசிப்பு</span></div>
+<div class="tabs" id="tabs"><button class="active" data-view="sutras">மூல நூற்பாக்கள்</button><button data-view="commentaries">உரையாசிரியர் அடுக்கு</button><button data-view="rules">கணினிசார் விதிகள்</button><button data-view="lexicon">கருத்துகள் / சொற்கள்</button></div>
+<div class="searchbar"><input id="query" placeholder="நூற்பா எண், மூலச்சொல், கருத்து அல்லது விதிவகை தேடுக..."><button id="clear">அழிக்க</button></div><div class="results" id="results"><div class="empty">இடப்புறம் ஓர் இயலைத் தேர்ந்தெடுக்கவும்.</div></div><div class="pager" id="pager"></div>
+</main></div>
+<script>
+const BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/';
+const books={
+ ezhuthu:{name:'எழுத்ததிகாரம்',prefix:'tolkappiyam_ezhuthathikaram_iyal',items:[['நூல் மரபு','01'],['மொழி மரபு','02'],['பிறப்பியல்','03'],['புணரியல்','04'],['தொகை மரபு','05'],['உருபியல்','06'],['உயிர்மயங்கியல்','07'],['புள்ளிமயங்கியல்','08'],['குற்றியலுகரப் புணரியல்','09']]},
+ sol:{name:'சொல்லதிகாரம்',prefix:'tolkappiyam_sollathikaram_iyal',items:[['கிளவியாக்கம்','01'],['வேற்றுமையியல்','02'],['வேற்றுமைமயங்கியல்','03'],['விளிமரபு','04'],['பெயரியல்','05'],['வினையியல்','06'],['இடையியல்','07'],['உரியியல்','08'],['எச்சவியல்','09']]},
+ porul:{name:'பொருளதிகாரம்',prefix:'tolkappiyam_porulathikaram_iyal',items:[['அகத்திணையியல்','01'],['புறத்திணையியல்','02'],['களவியல்','03'],['கற்பியல்','04'],['பொருளியல்','05'],['மெய்ப்பாட்டியல்','06'],['உவமையியல்','07'],['செய்யுளியல்','08'],['மரபியல்','09']]}
+};
+const slugs={
+ 'ezhuthu':['','', '', '', '', '', '', '', ''],
+ 'sol':['klaviyakkam','vettrumaiyiyal','vettrumai_mayangiyal','vilimarabu','peyarial','vinaiyiyal','idaiyiyal','uriiyal','echaviyal'],
+ 'porul':['agathinaiyiyal','purathinaiyiyal','kalaviyal','karpiyal','poruliyal','meippattiyal','uvamaiyiyal','seyyuliyal','marabiyal']
+};
+const ezNames=['noolmarabu','mozhi_mરabu','pirappiyal','punariyal','thogaimarabu','urubiyal','uyirmayangiyal','pullimayangiyal','kutriyalugarappunariyal'];
+const ezCanonical=['noolmarabu','mozhimarabu','pirappiyal','punariyal','thogaimarabu','urubiyal','uyirmayangiyal','pullimayangiyal','kutriyalugarappunariyal'];
+const filename=(book,i)=>{
+ const p=books[book].prefix, no=String(i+1).padStart(2,'0');
+ if(book==='ezhuthu')return p+no+'_computational.json';
+ const slug=slugs[book][i];
+ return p+no+'_'+slug+'_computational.json';
+};
+let currentBook='ezhuthu',currentIyal=-1,currentData=null,currentView='sutras',page=1,filtered=[];
+const PER=20;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderIyal(){
+ $('crumbBook').textContent=books[currentBook].name;$('iyals').innerHTML=books[currentBook].items.map((it,i)=>'<button class="iyalbtn '+(currentIyal===i?'active':'')+'" data-i="'+i+'">'+(i+1)+'. '+esc(it[0])+'</button>').join('');
+ document.querySelectorAll('.iyalbtn').forEach(b=>b.onclick=()=>loadIyal(+b.dataset.i));
+}
+async function loadIyal(i){
+ currentIyal=i;currentData=null;page=1;renderIyal();$('pageTitle').textContent=books[currentBook].items[i][0];$('pageMeta').textContent='தரவு ஏற்றப்படுகிறது…';$('results').innerHTML='<div class="loading">GitHub தரவு ஏற்றப்படுகிறது…</div>';
+ const file=filename(currentBook,i);
+ try{const res=await fetch(BASE+file);if(!res.ok)throw new Error('HTTP '+res.status+' · '+file);const d=await res.json();currentData=d;$('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name;renderResults();}
+ catch(e){$('pageMeta').textContent='தரவு கிடைக்கவில்லை';$('results').innerHTML='<div class="empty">இந்த இயலுக்கான JSON கோப்பை ஏற்ற இயலவில்லை.<br><small>'+esc(e.message)+'</small><br><a href="https://github.com/neyakkoot/tolkappiyam-knowledge-commons/tree/main/data" target="_blank">தரவுக் கோப்பகத்தைத் திற</a></div>';}
+}
+function renderResults(){
+ const q=$('query').value.trim().toLocaleLowerCase('ta');
+ const arr=currentData?.sutras||[];
+ filtered=arr.filter(s=>{
+ const hay=[s.number,s.source_text,s.concept,s.type,s.interpretation_ta,s.id,JSON.stringify(s.formal_rule||{})].join(' ').toLocaleLowerCase('ta');
+ return !q||hay.includes(q);
+ });
+ const max=Math.max(1,Math.ceil(filtered.length/PER));page=Math.min(page,max);
+ const slice=filtered.slice((page-1)*PER,page*PER);
+ $('results').innerHTML=slice.length?slice.map(s=>sutraCard(s)).join(''):'<div class="empty">பொருத்தமான நூற்பா கிடைக்கவில்லை.</div>';
+ $('pager').innerHTML=filtered.length?'<button id="prev" '+(page===1?'disabled':'')+'>← முந்தைய</button><span class="meta" style="align-self:center">'+page+' / '+max+' · '+filtered.length+' முடிவுகள்</span><button id="next" '+(page===max?'disabled':'')+'>அடுத்த →</button>':'';
+ if($('prev'))$('prev').onclick=()=>{page--;renderResults();};if($('next'))$('next').onclick=()=>{page++;renderResults();};
+ document.querySelectorAll('.toggle').forEach(b=>b.onclick=()=>{const el=$(b.dataset.target);el.hidden=!el.hidden;b.textContent=el.hidden?'விவரங்களைக் காண்க':'விவரங்களை மறைக்க';});
+}
+function sutraCard(s){
+ const comments=s.commentaries||s.commentary||[];
+ const commentHtml=Array.isArray(comments)&&comments.length?comments.map(c=>'<div class="details"><h4>'+esc(c.commentator||c.author||'உரையாசிரியர்')+'</h4>'+esc(c.text||c.content||'')+'</div>').join(''):'<div class="details">இந்த நூற்பாவுக்கான உரையாசிரியர் தரவு இன்னும் சேர்க்கப்படவில்லை. எதிர்காலத்தில் உரையாசிரியர் பெயர், பதிப்பு, பக்கம், உரை, உரிமம் ஆகிய விவரங்களுடன் தனி அடுக்காக இணைக்கப்படும்.</div>';
+ const rule=s.formal_rule||{};
+ const interpretation=s.interpretation_ta||'தனிப்பட்ட விளக்கம் இன்னும் சேர்க்கப்படவில்லை.';
+ return '<article class="sutra"><div class="sutratop"><span class="sid">'+esc(s.id||('SUTRA-'+s.number))+' · நூற்பா '+esc(s.number)+'</span><span class="badge">'+esc(s.confidence||'நிலை குறிப்பிடப்படவில்லை')+'</span></div><div class="concept">'+esc(s.concept||s.type||'')+'</div><div class="verse">'+esc(s.source_text||'')+'</div><div class="actions"><button class="smallbtn toggle" data-target="interp-'+s.number+'">விளக்கத்தைக் காண்க</button><button class="smallbtn toggle" data-target="rule-'+s.number+'">விதி அமைப்பைக் காண்க</button><button class="smallbtn toggle" data-target="comm-'+s.number+'">உரையாசிரியர் அடுக்கு</button></div><div class="details" id="interp-'+s.number+'" hidden><h4>விளக்கம் / கருத்துக் குறிப்பு</h4>'+esc(interpretation)+'</div><div class="details" id="rule-'+s.number+'" hidden><h4>கணினிசார் விதி</h4><pre>'+esc(JSON.stringify(rule,null,2))+'</pre></div><div id="comm-'+s.number+'" hidden>'+commentHtml+'</div></article>';
+}
+$('books').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;currentBook=b.dataset.book;currentIyal=-1;currentData=null;document.querySelectorAll('#books button').forEach(x=>x.classList.toggle('active',x===b));renderIyal();$('pageTitle').textContent=books[currentBook].name;$('pageMeta').textContent='இயலைத் தேர்ந்தெடுக்கவும்';$('results').innerHTML='<div class="empty">இடப்புறம் ஓர் இயலைத் தேர்ந்தெடுக்கவும்.</div>';});
+$('query').addEventListener('input',()=>{page=1;if(currentData)renderResults();});
+$('clear').onclick=()=>{$('query').value='';page=1;if(currentData)renderResults();};
+$('iyalFilter').addEventListener('input',()=>{const q=$('iyalFilter').value.toLocaleLowerCase('ta');document.querySelectorAll('.iyalbtn').forEach(b=>b.hidden=!b.textContent.toLocaleLowerCase('ta').includes(q));});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;currentView=b.dataset.view;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));if(currentView==='commentaries'){$('query').placeholder='உரை அடுக்கு தேடல் — உரையாசிரியர் தரவு இணைக்கப்படும்போது செயலில் வரும்';}else if(currentView==='rules'){$('query').placeholder='விதிவகை, கருத்து அல்லது அளவுருவைத் தேடுக';}else if(currentView==='lexicon'){$('query').placeholder='சொல் அல்லது இலக்கணக் கருத்தைத் தேடுக';}else{$('query').placeholder='நூற்பா எண், மூலச்சொல், கருத்து அல்லது விதிவகை தேடுக';}});
+const params=new URLSearchParams(location.search);const requested=params.get('book');if(['ezhuthu','sol','porul'].includes(requested)){currentBook=requested;document.querySelectorAll('#books button').forEach(x=>x.classList.toggle('active',x.dataset.book===requested));}
+renderIyal();
+if(params.get('view')){const b=document.querySelector('[data-view="'+params.get('view')+'"]');if(b)b.click();}
+</script></body></html>
