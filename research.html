@@ -68,7 +68,32 @@ function renderIyal(){
 async function loadIyal(i){
  currentIyal=i;currentData=null;page=1;renderIyal();$('pageTitle').textContent=books[currentBook].items[i][0];$('pageMeta').textContent='தரவு ஏற்றப்படுகிறது…';$('results').innerHTML='<div class="loading">GitHub தரவு ஏற்றப்படுகிறது…</div>';
  const file=filename(currentBook,i);
- try{const res=await fetch((currentBook==='porul' && currentIyal<2 ? URAI_BASE : BASE)+file);if(!res.ok)throw new Error('HTTP '+res.status+' · '+file);const d=await res.json();currentData=d;$('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name;renderResults();}
+ try{
+  let res,d;
+  if(currentBook==='ezhuthu'){
+   res=await fetch(BASE+file);
+   if(!res.ok)throw new Error('HTTP '+res.status+' · '+file);
+   d=await res.json();
+   const no=String(i+1).padStart(2,'0');
+   const uraiFile='tolkappiyam_ezhuthathikaram_iyal'+no+'_naccinarkkiniyar.json';
+   const uraiRes=await fetch(URAI_BASE+uraiFile);
+   if(!uraiRes.ok)throw new Error('நச்சினார்க்கினியர் உரை ஏற்றப்படவில்லை · HTTP '+uraiRes.status+' · '+uraiFile);
+   const urai=await uraiRes.json();
+   const byNumber=new Map((urai.sutras||[]).map(s=>[Number(s.number),s]));
+   d.sutras=(d.sutras||[]).map(s=>{
+    const u=byNumber.get(Number(s.number));
+    return u?{...s,commentary_naccinarkkiniyar:u.commentary_naccinarkkiniyar||'',commentary_source_id:u.id||''}:s;
+   });
+   d.commentary='நச்சினார்க்கினியர் உரை';
+  }else{
+   res=await fetch((currentBook==='porul' && currentIyal<2 ? URAI_BASE : BASE)+file);
+   if(!res.ok)throw new Error('HTTP '+res.status+' · '+file);
+   d=await res.json();
+  }
+  currentData=d;
+  $('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name+(currentBook==='ezhuthu'?' · நச்சினார்க்கினியர் உரை இணைக்கப்பட்டது':'');
+  renderResults();
+ }
  catch(e){$('pageMeta').textContent='தரவு கிடைக்கவில்லை';$('results').innerHTML='<div class="empty">இந்த இயலுக்கான JSON கோப்பை ஏற்ற இயலவில்லை.<br><small>'+esc(e.message)+'</small><br><a href="https://github.com/neyakkoot/tolkappiyam-knowledge-commons/tree/main/data" target="_blank">தரவுக் கோப்பகத்தைத் திற</a></div>';}
 }
 function renderResults(){
