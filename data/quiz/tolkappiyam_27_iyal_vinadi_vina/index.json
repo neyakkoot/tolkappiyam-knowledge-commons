@@ -1,0 +1,206 @@
+{
+  "schema_name": "Tolkappiyam_Traditional_Tamil_Quiz_Index",
+  "schema_version": "1.0.0",
+  "language": "ta",
+  "total_adhikarams": 3,
+  "total_iyals": 27,
+  "questions_per_iyal": 20,
+  "total_questions": 540,
+  "difficulty_distribution_per_iyal": {
+    "easy": 7,
+    "medium": 7,
+    "hard": 6
+  },
+  "format": "single_select",
+  "files": [
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 1,
+      "iyal_name": "நூல்மரபு",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal01_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 2,
+      "iyal_name": "மொழிமரபு",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal02_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 3,
+      "iyal_name": "பிறப்பியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal03_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 4,
+      "iyal_name": "புணரியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal04_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 5,
+      "iyal_name": "தொகைமரபு",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal05_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 6,
+      "iyal_name": "உருபியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal06_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 7,
+      "iyal_name": "உயிர்மயங்கியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal07_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 8,
+      "iyal_name": "புள்ளிமயங்கியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal08_quiz.json"
+    },
+    {
+      "adhikaram": "எழுத்ததிகாரம்",
+      "iyal_number": 9,
+      "iyal_name": "குற்றியலுகரப்புணரியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_ezhuthathikaram_iyal09_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 1,
+      "iyal_name": "கிளவியாக்கம்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal01_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 2,
+      "iyal_name": "வேற்றுமையியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal02_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 3,
+      "iyal_name": "வேற்றுமைமயங்கியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal03_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 4,
+      "iyal_name": "விளிமரபு",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal04_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 5,
+      "iyal_name": "பெயரியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal05_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 6,
+      "iyal_name": "வினையியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal06_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 7,
+      "iyal_name": "இடையியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal07_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 8,
+      "iyal_name": "உரியியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal08_quiz.json"
+    },
+    {
+      "adhikaram": "சொல்லதிகாரம்",
+      "iyal_number": 9,
+      "iyal_name": "எச்சவியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_sollathikaram_iyal09_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 1,
+      "iyal_name": "அகத்திணையியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal01_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 2,
+      "iyal_name": "புறத்திணையியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal02_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 3,
+      "iyal_name": "களவியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal03_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 4,
+      "iyal_name": "கற்பியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal04_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 5,
+      "iyal_name": "பொருளியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal05_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 6,
+      "iyal_name": "மெய்ப்பாட்டியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal06_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 7,
+      "iyal_name": "உவமையியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal07_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 8,
+      "iyal_name": "செய்யுளியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal08_quiz.json"
+    },
+    {
+      "adhikaram": "பொருளதிகாரம்",
+      "iyal_number": 9,
+      "iyal_name": "மரபியல்",
+      "question_count": 20,
+      "file": "tolkappiyam_porulathikaram_iyal09_quiz.json"
+    }
+  ]
+}
