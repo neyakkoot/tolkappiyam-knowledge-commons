@@ -1,0 +1,601 @@
+{
+  "schema_name": "Tolkappiyam_Computational_Grammar",
+  "schema_version": "1.0.0",
+  "language": "ta",
+  "work": "தொல்காப்பியம்",
+  "adhikaram": "எழுத்ததிகாரம்",
+  "iyal": {
+    "number": 6,
+    "name": "உருபியல்"
+  },
+  "design_principle": "உருபியல் சூத்திரங்களில் கூறப்படும் வேற்றுமை உருபுகள், சாரியைகள், பெயர்/சுட்டு/வினாச் சொற்களின் இறுதி மாற்றங்கள், எண் மற்றும் திணை சார்ந்த வடிவமாற்றங்கள் ஆகியவற்றை கணினி செயலாக்கத்திற்கான நிபந்தனை விதிகளாக அமைத்தல்.",
+  "rule_model": {
+    "id": "சூத்திரத்திற்கான நிலையான அடையாளம்",
+    "number": "சூத்திர எண்",
+    "concept": "சூத்திரக் கருத்தின் பெயர்",
+    "type": "இலக்கண நிகழ்வின் வகை",
+    "source_text": "பயனர் வழங்கிய மூலச் சூத்திர உரை",
+    "interpretation_ta": "சுருக்கமான தமிழ்ப் பொருள்",
+    "formal_rule": "விதி வகை மற்றும் அதன் நிபந்தனை/செயல்பாட்டு அளவுருக்கள்",
+    "confidence": "விளக்கத்தின் உறுதிநிலை"
+  },
+  "notes": [
+    "மூலச் சூத்திர உரை வழங்கப்பட்ட வடிவத்தில் பாதுகாக்கப்பட்டுள்ளது; வரி முறிவுகள் மட்டும் ஒரே உரையாக மாற்றப்பட்டுள்ளன.",
+    "சில சூத்திரங்களின் பொருள், குறிப்பாக பெயருருபு மற்றும் சாரியை மாற்றங்களின் நிபந்தனைகள், உரையாசிரியர் விளக்கத்துடன் உறுதிப்படுத்தப்பட வேண்டும்.",
+    "formal_rule என்பது முதற்கட்ட கணினி இலக்கண மாதிரி; எல்லா சூத்திரங்களுக்கும் எடுத்துக்காட்டு சொற்கள் சேர்க்கப்பட்ட பின் விதி இயந்திரமாக விரிவாக்கலாம்."
+  ],
+  "sutras": [
+    {
+      "id": "எழுத்து-உருபியல்-001",
+      "number": 1,
+      "concept": "உயிரீற்று நிலைமொழிகளுக்கான இன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "அ ஆ உ ஊ ஏ ஔ என்னும்\nஅப்பால் ஆறன் நிலைமொழி முன்னர்\nவேற்றுமை உருபிற்கு இன்னே சாரியை.",
+      "interpretation_ta": "அ, ஆ, உ, ஊ, ஏ, ஔ ஆகிய ஆறு உயிரீற்று நிலைமொழிகளுக்குப் பின் வேற்றுமை உருபு வரும்போது இன் சாரியை அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "final_vowels": [
+            "அ",
+            "ஆ",
+            "உ",
+            "ஊ",
+            "ஏ",
+            "ஔ"
+          ],
+          "case_context": "வேற்றுமை உருபு",
+          "sariyai": "இன்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-002",
+      "number": 2,
+      "concept": "அகர ஈற்றுப் பெயர்களும் வற்று சாரியையும்",
+      "type": "sariyai_joining",
+      "source_text": "பல்லவை நுதலிய அகர இறுபெயர்\nவற்றொடு சிவணல் எச்சம் இன்றே.",
+      "interpretation_ta": "பலவகைப் பொருளைக் குறிக்கும் அகர ஈற்றுப் பெயர்கள் வற்று சாரியுடன் இணையும்; எச்சமின்றி அமையும் என்கிறது.",
+      "formal_rule": {
+        "rule_type": "join_sariyai",
+        "parameters": {
+          "noun_final": "அகரம்",
+          "sariyai": "வற்று",
+          "operation": "சிவணல்",
+          "note": "எச்சம் இன்றே என்ற தொடரின் நுட்பப் பொருள் உரையுடன் சரிபார்க்கப்பட வேண்டும்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-003",
+      "number": 3,
+      "concept": "யா வினாச் சொல்லின் இயல்பு",
+      "type": "interrogative_invariance",
+      "source_text": "யாஎன் வினாவும் ஆயியல் திரியாது.",
+      "interpretation_ta": "யா எனும் வினாச் சொல் இவ்வியலில் கூறிய இயல்பிலிருந்து திரியாது.",
+      "formal_rule": {
+        "rule_type": "preserve_form",
+        "parameters": {
+          "interrogative": "யா",
+          "operation": "திரிபு இன்மை"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-004",
+      "number": 4,
+      "concept": "சுட்டுமுதல் உகரத்தின் மாற்றம்",
+      "type": "vowel_and_consonant_elision",
+      "source_text": "சுட்டுமுதல் உகரம் அன்னொடு சிவணி\nஒட்டிய மெய் ஒழித்து உகரம் கெடுமே.",
+      "interpretation_ta": "சுட்டுமுதல் உகரம் அன் சாரியையுடன் புணரும்போது இணைந்த மெய் நீங்கி உகரமும் கெடும்.",
+      "formal_rule": {
+        "rule_type": "delete_consonant_and_vowel",
+        "parameters": {
+          "initial": "சுட்டுமுதல் உகரம்",
+          "sariyai": "அன்",
+          "operations": [
+            "ஒட்டிய மெய் ஒழித்தல்",
+            "உகரம் கெடுதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-005",
+      "number": 5,
+      "concept": "சுட்டுமுதல் ஐ ஈற்றுடன் வற்று சாரியை",
+      "type": "sariyai_joining",
+      "source_text": "சுட்டுமுதல் ஆகிய ஐஎன் இறுதி\nவற்றொடு சிவணி நிற்றலும் உரித்தே.",
+      "interpretation_ta": "சுட்டுமுதல் ஐ ஈற்றுச் சொல் வற்று சாரியுடன் இணைந்து நிற்பதும் உரியதாகும்.",
+      "formal_rule": {
+        "rule_type": "join_sariyai",
+        "parameters": {
+          "word_final": "சுட்டுமுதல் ஐ",
+          "sariyai": "வற்று",
+          "operation": "சிவணல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-006",
+      "number": 6,
+      "concept": "யா வினாவின் ஐ ஈறு",
+      "type": "interrogative_final_rule",
+      "source_text": "யாஎன் வினாவின் ஐஎன் இறுதியும்\nஆயியல் திரியாது என்மனார் புலவர்\nஆவயின் வகரம் ஐயொடும் கெடுமே.",
+      "interpretation_ta": "யா வினாவின் ஐ ஈறு பொதுவாகத் திரியாது; குறிப்பிட்ட நிலையில் வகரமும் ஐகாரமும் கெடும்.",
+      "formal_rule": {
+        "rule_type": "conditional_elision",
+        "parameters": {
+          "word": "யா வினா",
+          "final": "ஐ",
+          "general": "திரிபு இன்மை",
+          "conditional_operations": [
+            "வகரம் கெடுதல்",
+            "ஐ கெடுதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-007",
+      "number": 7,
+      "concept": "நீ என்னும் பெயரின் மாற்றம்",
+      "type": "pronoun_form_change",
+      "source_text": "நீஎன் ஒருபெயர் நெடுமுதல் குறுகும்\nஆவயின் னகரம் ஒற்று ஆகும்மே.",
+      "interpretation_ta": "நீ என்னும் பெயரின் நெடுமுதல் குறுகி, னகரம் ஒற்றாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "shorten_vowel_and_geminate",
+        "parameters": {
+          "word": "நீ",
+          "operations": [
+            "நெடுமுதல் குறுகுதல்",
+            "னகரம் ஒற்றாதல்"
+          ]
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-008",
+      "number": 8,
+      "concept": "ஓகார ஈற்றுக்கான ஒன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "ஓகார இறுதிக்கு ஒன்னே சாரியை.",
+      "interpretation_ta": "ஓகாரத்தில் முடியும் சொல்லுக்கு ஒன் சாரியை அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "word_final": "ஓகாரம்",
+          "sariyai": "ஒன்"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-009",
+      "number": 9,
+      "concept": "அ, ஆ மரப்பெயர்களுடன் ஏழாம் வேற்றுமை உருபு",
+      "type": "case_suffix_joining",
+      "source_text": "அஆ என்னும் மரப்பெயர்க் கிளவிக்கு\nஅத்தொடும் சிவணும் ஏழன் உருபே.",
+      "interpretation_ta": "அ, ஆ என முடியும் மரப்பெயர்களுடன் ஏழாம் வேற்றுமை உருபு அத்து சாரியுடன் புணரும்.",
+      "formal_rule": {
+        "rule_type": "join_case_suffix",
+        "parameters": {
+          "noun_class": "மரப்பெயர்",
+          "finals": [
+            "அ",
+            "ஆ"
+          ],
+          "case": "ஏழாம் வேற்றுமை",
+          "sariyai": "அத்து"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-010",
+      "number": 10,
+      "concept": "ஞ், ந் புள்ளி ஈற்றுக்கான இன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "ஞ ந என்புள்ளிக்கு இன்னே சாரியை.",
+      "interpretation_ta": "ஞ், ந் ஆகிய புள்ளி ஈற்றுச் சொற்களுக்கு இன் சாரியை அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "finals": [
+            "ஞ்",
+            "ந்"
+          ],
+          "sariyai": "இன்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-011",
+      "number": 11,
+      "concept": "சுட்டுமுதல் வகரத்தின் மாற்றம்",
+      "type": "consonant_elision",
+      "source_text": "சுட்டுமுதல் வகரம் ஐயும் மெய்யும்\nகெட்ட இறுதி இயல்திரிபு இன்றே.",
+      "interpretation_ta": "சுட்டுமுதல் வகரம் ஐகாரத்துடனும் மெய்யுடனும் தொடர்புடைய சூழலில் கெடும்; இறுதி இயல்பில் திரிபு இல்லை.",
+      "formal_rule": {
+        "rule_type": "delete_consonant",
+        "parameters": {
+          "initial": "சுட்டுமுதல் வகரம்",
+          "environment": [
+            "ஐ",
+            "மெய்"
+          ],
+          "operation": "வகரம் கெடுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-012",
+      "number": 12,
+      "concept": "ஏனைய வகரத்திற்கு இன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "ஏனை வகரம் இன்னொடு சிவணும்.",
+      "interpretation_ta": "மற்ற வகர ஈற்றுச் சொற்கள் இன் சாரியுடன் புணரும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "final": "ஏனைய வகரம்",
+          "sariyai": "இன்"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-013",
+      "number": 13,
+      "concept": "மகரப் புள்ளி முன் அத்து சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "மஃகான் புள்ளிமுன் அத்தே சாரியை.",
+      "interpretation_ta": "மகரப் புள்ளி ஈற்றுச் சொல்லுக்கு முன் அத்து சாரியை அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "final": "ம்",
+          "sariyai": "அத்து"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-014",
+      "number": 14,
+      "concept": "இன் இடைநிலை உடைய சொற்கள்",
+      "type": "sariyai_presence",
+      "source_text": "இன்இடை வரூஉம் மொழியுமார் உளவே.",
+      "interpretation_ta": "இன் இடைநிலை வரும் சொற்களும் உள்ளன என்கிறது.",
+      "formal_rule": {
+        "rule_type": "allow_sariyai",
+        "parameters": {
+          "sariyai": "இன்",
+          "operation": "இடைநிலை வருதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-015",
+      "number": 15,
+      "concept": "நூம் ஈற்றின் இயல்பு",
+      "type": "invariant_form",
+      "source_text": "நூம்என் இறுதி இயற்கை ஆகும்.",
+      "interpretation_ta": "நூம் என முடியும் சொல்லின் இறுதி இயல்பாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_form",
+        "parameters": {
+          "word_final": "நூம்",
+          "operation": "இயல்பு"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-016",
+      "number": 16,
+      "concept": "தாம், நாம், யாம் ஆகிய பெயர்களின் மாற்றம்",
+      "type": "pronoun_morphology",
+      "source_text": "தாம் நாம் என்னும் மகர இறுதியும்\nயாம்என் இறுதியும் அதன் ஓரன்ன\nஆ எ ஆகும் யாம்என் இறுதி\nஆவயின் யகரமெய் கெடுதல் வேண்டும்\nஏனை இரண்டும் நெடுமுதல் குறுகும்.",
+      "interpretation_ta": "தாம், நாம், யாம் ஆகிய மகர ஈற்றுப் பெயர்களின் மாற்றங்கள் வேறுபடுகின்றன; யாம் என்பதில் ஆ/ஏ நிலை, யகர மெய் கெடுதல், மற்ற இரண்டில் நெடுமுதல் குறுகுதல் கூறப்படுகிறது.",
+      "formal_rule": {
+        "rule_type": "pronoun_specific_transformations",
+        "parameters": {
+          "pronouns": [
+            "தாம்",
+            "நாம்",
+            "யாம்"
+          ],
+          "operations": [
+            "யாம் இறுதியில் யகரமெய் கெடுதல்",
+            "தாம்/நாம் நெடுமுதல் குறுகுதல்"
+          ],
+          "note": "சூத்திரத்தின் 'ஆ எ ஆகும்' பகுதி உரையுடன் விளக்கப்பட வேண்டும்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-017",
+      "number": 17,
+      "concept": "எல்லாம் ஈற்றுக்கு வற்று சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "எல்லாம் என்னும் இறுதி முன்னர்\nவற்றென் சாரியை முற்றத் தோன்றும்\nஉம்மை நிலையும் இறுதியான.",
+      "interpretation_ta": "எல்லாம் என்னும் சொல்லின் முன் வற்று சாரியை முழுமையாகத் தோன்றும்; உம்மை நிலையும் இறுதியாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "word": "எல்லாம்",
+          "sariyai": "வற்று",
+          "operation": "முற்றத் தோன்றுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-018",
+      "number": 18,
+      "concept": "உயர்திணைச் சொல்லில் நம் இடைநிலை",
+      "type": "sariyai_selection",
+      "source_text": "உயர்திணை ஆயின் நம்இடை வருமே.",
+      "interpretation_ta": "உயர்திணையாக இருந்தால் நம் இடைநிலை வரும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "condition": "உயர்திணை",
+          "infix": "நம்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-019",
+      "number": 19,
+      "concept": "எல்லாரும், எல்லீரும் ஆகிய வடிவங்கள்",
+      "type": "pronoun_morphology",
+      "source_text": "எல்லாரும் என்னும் படர்க்கை இறுதியும்\nஎல்லீரும் என்னும் முன்னிலை இறுதியும்\nஒற்றும் உகரமும் கெடும் என மொழிப\nநிற்றல் வேண்டும் ரகரப் புள்ளி\nஉம்மை நிலையும் இறுதியான\nதம்இடை வரூஉம் படர்க்கை மேன\nநும்இடை வரூஉம் முன்னிலை மொழிக்கே.",
+      "interpretation_ta": "எல்லாரும், எல்லீரும் ஆகிய வடிவங்களில் ஒற்றும் உகரமும் கெட்டு ரகரப் புள்ளி நிலைபெறும்; படர்க்கைக்கு தம், முன்னிலைக்கு நும் இடைநிலைகள் வரும்.",
+      "formal_rule": {
+        "rule_type": "delete_and_insert_morpheme",
+        "parameters": {
+          "forms": [
+            "எல்லாரும்",
+            "எல்லீரும்"
+          ],
+          "operations": [
+            "ஒற்று கெடுதல்",
+            "உகரம் கெடுதல்",
+            "ரகரப் புள்ளி நிலைபெறுதல்"
+          ],
+          "infix_by_person": {
+            "படர்க்கை": "தம்",
+            "முன்னிலை": "நும்"
+          }
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-020",
+      "number": 20,
+      "concept": "தான், யான் பெயர்களின் ஒப்புமை",
+      "type": "pronoun_equivalence",
+      "source_text": "தான் யான் என்னும் ஆயீர் இறுதியும்\nமேல் முப்பெயரொடும் வேறுபாடு இலவே.",
+      "interpretation_ta": "தான், யான் ஆகிய ஈற்றுகள் முன்னர் கூறிய மூன்று பெயர்களிலிருந்து வேறுபடாதவை என்கிறது.",
+      "formal_rule": {
+        "rule_type": "inherit_pronoun_pattern",
+        "parameters": {
+          "pronouns": [
+            "தான்",
+            "யான்"
+          ],
+          "reference": "முன்னர் கூறிய மூன்று பெயர்கள்",
+          "operation": "வேறுபாடு இன்மை"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-021",
+      "number": 21,
+      "concept": "அழன், புழன் ஆகிய சொற்களின் சாரியை",
+      "type": "sariyai_variation",
+      "source_text": "அழனே புழனே ஆயிரு மொழிக்கும்\nஅத்தும் இன்னும் உறழத் தோன்றல்\nஒத்தது என்ப உணருமோரே.",
+      "interpretation_ta": "அழன், புழன் ஆகிய இரு சொற்களுக்கும் அத்து, இன் சாரியைகள் மாறிமாறித் தோன்றலாம்.",
+      "formal_rule": {
+        "rule_type": "allow_sariyai_variants",
+        "parameters": {
+          "words": [
+            "அழன்",
+            "புழன்"
+          ],
+          "sariyai": [
+            "அத்து",
+            "இன்"
+          ],
+          "operation": "உறழ்வு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-022",
+      "number": 22,
+      "concept": "ஏழாம் வேற்றுமைக்கு அன், என் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "அன் என் சாரியை ஏழன் இறுதி\nமுன்னர்த் தோன்றும் இயற்கைத்து என்ப.",
+      "interpretation_ta": "ஏழாம் வேற்றுமை உருபின் முன் அன், என் சாரியை இயல்பாகத் தோன்றும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "case": "ஏழாம் வேற்றுமை",
+          "sariyai": [
+            "அன்",
+            "என்"
+          ],
+          "operation": "இயற்கையாகத் தோன்றுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-023",
+      "number": 23,
+      "concept": "குற்றியலுகரத்திற்கு இன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "குற்றியலுகரத்து இறுதி முன்னர்\nமுற்றத் தோன்றும் இன்என் சாரியை.",
+      "interpretation_ta": "குற்றியலுகர ஈற்றுச் சொல்லுக்கு முன் இன் சாரியை முழுமையாகத் தோன்றும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "final": "குற்றியலுகரம்",
+          "sariyai": "இன்",
+          "operation": "முற்றத் தோன்றுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-024",
+      "number": 24,
+      "concept": "நெட்டெழுத்துக்குப் பின் ஒற்று மிகுதல்",
+      "type": "consonant_gemination",
+      "source_text": "நெட்டெழுத்து இம்பர் ஒற்று மிகத் தோன்றும்\nஅப்பால் மொழிகள் அல்வழியான.",
+      "interpretation_ta": "நெட்டெழுத்துக்குப் பின் ஒற்று மிகும்; அல்வழிச் சூழலில் பிற மொழிகளுக்கும் இவ்விதி பொருந்தும் என்கிறது.",
+      "formal_rule": {
+        "rule_type": "geminate_consonant",
+        "parameters": {
+          "environment": "நெட்டெழுத்துக்குப் பின்",
+          "operation": "ஒற்று மிகுதல்",
+          "scope": "அல்வழி"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-025",
+      "number": 25,
+      "concept": "இயற்கை, செயற்கை நிலைகள்",
+      "type": "joining_classification",
+      "source_text": "அவைதாம்,\nஇயற்கைய ஆகும் செயற்கைய என்ப.",
+      "interpretation_ta": "மேற்கூறிய வடிவங்கள் இயற்கையானவை அல்லது செயற்கையானவை என இருவகைப்படுத்தப்படுகின்றன.",
+      "formal_rule": {
+        "rule_type": "classify_joining_form",
+        "parameters": {
+          "classes": [
+            "இயற்கை",
+            "செயற்கை"
+          ]
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-026",
+      "number": 26,
+      "concept": "எண்ணின் இறுதிக்கு அன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "எண்ணின் இறுதி அன்னொடு சிவணும்.",
+      "interpretation_ta": "எண்ணின் இறுதி அன் சாரியுடன் புணரும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "class": "எண்",
+          "sariyai": "அன்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-027",
+      "number": 27,
+      "concept": "ஒன்று முதல் பத்து வரையிலான எண்ணுருபுகள்",
+      "type": "numeral_morphology",
+      "source_text": "ஒன்று முதல் ஆக பத்து ஊர்ந்து வரூஉம்\nஎல்லா எண்ணும் சொல்லும் காலை\nஆன்இடை வரினும் மானம் இல்லை\nஅஃது என்கிளவி ஆவயின் கெடுமே\nஉய்தல் வேண்டும் பஃகான் மெய்யே.",
+      "interpretation_ta": "ஒன்று முதல் பத்து வரையிலான எண்ணுச் சொற்கள் தொடராக வரும்போது ஆன் இடைநிலை வருவதும் ஏற்கப்படுகிறது; அஃது என்ற சொல் குறிப்பிட்ட சூழலில் கெடும், பஃகான் மெய் நிலைபெற வேண்டும்.",
+      "formal_rule": {
+        "rule_type": "numeral_sequence_rule",
+        "parameters": {
+          "range": "ஒன்று முதல் பத்து",
+          "infix": "ஆன்",
+          "special_form": "அஃது",
+          "operations": [
+            "ஆன் இடைநிலை வருதல்",
+            "அஃது கெடுதல்",
+            "பஃகான் மெய் நிலைபெறுதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-028",
+      "number": 28,
+      "concept": "யாது, ஆய்த ஈற்றுகளுக்கு அன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "யாதுஎன் இறுதியும் சுட்டுமுதல் ஆகிய\nஆய்த இறுதியும் அன்னொடு சிவணும்\nஆய்தம் கெடுதல் ஆவயினான.",
+      "interpretation_ta": "யாது என்னும் சொல்லின் இறுதியும் சுட்டுமுதல் ஆய்த ஈறும் அன் சாரியுடன் புணரும்; ஆய்தம் கெடும்.",
+      "formal_rule": {
+        "rule_type": "join_sariyai_and_elide_aytham",
+        "parameters": {
+          "forms": [
+            "யாது",
+            "சுட்டுமுதல் ஆய்த ஈறு"
+          ],
+          "sariyai": "அன்",
+          "operation": "ஆய்தம் கெடுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-029",
+      "number": 29,
+      "concept": "திசைப்பெயர் முன் ஏழாம் வேற்றுமை",
+      "type": "case_suffix_sariyai",
+      "source_text": "ஏழன் உருபிற்குத் திசைப்பெயர் முன்னர்\nசாரியைக் கிளவி இயற்கையும் ஆகும்\nஆவயின் இறுதி மெய்யொடும் கெடுமே.",
+      "interpretation_ta": "ஏழாம் வேற்றுமை உருபுடன் திசைப்பெயர் வரும்போது சாரியை இயல்பாக அமையலாம்; இறுதி மெய்யும் கெடலாம்.",
+      "formal_rule": {
+        "rule_type": "conditional_sariyai_and_elision",
+        "parameters": {
+          "case": "ஏழாம் வேற்றுமை",
+          "environment": "திசைப்பெயர் முன்",
+          "operations": [
+            "சாரியை இயற்கையாக வருதல்",
+            "இறுதி மெய் கெடுதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உருபியல்-030",
+      "number": 30,
+      "concept": "சாரியை வரம்பு",
+      "type": "sariyai_scope",
+      "source_text": "புள்ளி இறுதியும் உயிர்இறு கிளவியும்\nசொல்லிய அல்ல ஏனைய எல்லாம்\nதேரும் காலை உருபொடு சிவணி\nசாரியை நிலையும் கடப்பாடு இலவே.",
+      "interpretation_ta": "புள்ளி ஈற்றும் உயிரீற்றும் உடைய சொற்களைத் தவிர்ந்த பிற சொற்கள் உருபுடன் புணரும்போது சாரியை நிலைபெறுவது கட்டாயமில்லை.",
+      "formal_rule": {
+        "rule_type": "make_sariyai_optional",
+        "parameters": {
+          "excluded_classes": [
+            "புள்ளி இறுதி",
+            "உயிர் இறுதி"
+          ],
+          "other_words": "உருபுடன் புணரும் சொற்கள்",
+          "operation": "சாரியை கட்டாயமின்மை"
+        }
+      },
+      "confidence": "needs_commentary"
+    }
+  ]
+}

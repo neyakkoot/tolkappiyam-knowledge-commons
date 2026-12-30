@@ -1,0 +1,1688 @@
+{
+  "schema_name": "Tolkappiyam_Computational_Grammar",
+  "schema_version": "1.0.0",
+  "language": "ta",
+  "work": "தொல்காப்பியம்",
+  "adhikaram": "எழுத்ததிகாரம்",
+  "iyal": {
+    "number": 7,
+    "name": "உயிர்மயங்கியல்"
+  },
+  "design_principle": "உயிர்மயங்கியல் சூத்திரங்களில் கூறப்படும் உயிரீறு, மெய்யீறு, வல்லெழுத்து மிகுதல், மெல்லெழுத்து மிகுதல், உயிர்/மெய் கெடுதல், சாரியை, சொல் வகை மற்றும் செய்யுள் வழக்கிலான மாற்றங்களை நிபந்தனை சார்ந்த கணினி இலக்கண விதிகளாக வடிவமைத்தல்.",
+  "rule_model": {
+    "id": "சூத்திரத்திற்கான நிலையான அடையாளம்",
+    "number": "சூத்திர எண்",
+    "concept": "சூத்திரக் கருத்தின் பெயர்",
+    "type": "இலக்கண நிகழ்வின் வகை",
+    "source_text": "பயனர் வழங்கிய மூலச் சூத்திர உரை",
+    "interpretation_ta": "சுருக்கமான தமிழ்ப் பொருள்",
+    "formal_rule": "விதி வகை மற்றும் நிபந்தனை/செயல்பாட்டு அளவுருக்கள்",
+    "confidence": "விளக்கத்தின் உறுதிநிலை"
+  },
+  "notes": [
+    "மூலச் சூத்திர உரைகள் வழங்கப்பட்ட வடிவத்தில் பாதுகாக்கப்பட்டுள்ளன; வரி முறிவுகள் மட்டும் ஒரே உரையாக மாற்றப்பட்டுள்ளன.",
+    "உரையாசிரியர் விளக்கம் அல்லது எடுத்துக்காட்டு தேவைப்படும் இடங்கள் needs_commentary எனக் குறிக்கப்பட்டுள்ளன.",
+    "சில சூத்திரங்கள் முன்னர் கூறிய விதியைச் சுட்டுவதால் inherit_previous_rule எனக் குறிக்கப்பட்டுள்ளன; முழுமையான கணினி விதி இயந்திரத்தில் அவற்றின் தொடர்பு இணைக்கப்பட வேண்டும்.",
+    "formal_rule என்பது முதற்கட்ட கட்டமைப்பு; ஒவ்வொரு மாற்றத்திற்கும் சான்றுச் சொற்கள் மற்றும் உரை விளக்கங்கள் சேர்த்துப் பரிசீலிக்க வேண்டும்."
+  ],
+  "sutras": [
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-001",
+      "number": 1,
+      "concept": "அகர ஈற்றுப் பெயர்நிலையின் புணர்ச்சி",
+      "type": "noun_sandhi",
+      "source_text": "அகர இறுதிப் பெயர்நிலை முன்னர்\nவேற்றுமை அல்வழிக் க ச த ப தோன்றின்\nதம்தம் ஒத்த ஒற்றுஇடை மிகுமே.",
+      "interpretation_ta": "அகரத்தில் முடியும் பெயர்நிலைக்கு முன் வேற்றுமை அல்லது அல்வழிச் சூழலில் க, ச, த, ப வந்தால் அதற்கேற்ற ஒற்று இடையில் மிகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_matching_consonant",
+        "parameters": {
+          "noun_final": "அகரம்",
+          "contexts": [
+            "வேற்றுமை",
+            "அல்வழி"
+          ],
+          "triggers": [
+            "க்",
+            "ச்",
+            "த்",
+            "ப்"
+          ],
+          "operation": "ஒத்த ஒற்று இடை மிகுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-002",
+      "number": 2,
+      "concept": "வினையெஞ்சு, உவமை மற்றும் சுட்டு வடிவங்களில் வல்லெழுத்து",
+      "type": "consonant_gemination",
+      "source_text": "வினையெஞ்சு கிளவியும் உவமக் கிளவியும்\nஎனஎன் எச்சமும் சுட்டின் இறுதியும்\nஆங்க என்னும் உரையசைக் கிளவியும்\nஞாங்கர்க் கிளந்த வல்லெழுத்து மிகுமே.",
+      "interpretation_ta": "வினையெஞ்சு, உவமை, எனஎன் எச்சம், சுட்டின் இறுதி, ஆங்க என்னும் உரையசை ஆகியவற்றுக்குப் பின் வல்லெழுத்து மிகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_consonant",
+        "parameters": {
+          "classes": [
+            "வினையெஞ்சு",
+            "உவமக் கிளவி",
+            "எனஎன் எச்சம்",
+            "சுட்டின் இறுதி",
+            "ஆங்க உரையசை"
+          ],
+          "operation": "வல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-003",
+      "number": 3,
+      "concept": "சுட்டின் முன் ஞ, ந, ம",
+      "type": "consonant_gemination",
+      "source_text": "சுட்டின் முன்னர் ஞ ந ம தோன்றின்\nஒட்டிய ஒற்றிடை மிகுதல் வேண்டும்.",
+      "interpretation_ta": "சுட்டுச் சொல்லுக்கு முன் ஞ, ந, ம வந்தால் ஒத்த ஒற்று இடையில் மிக வேண்டும்.",
+      "formal_rule": {
+        "rule_type": "geminate_matching_consonant",
+        "parameters": {
+          "trigger": [
+            "ஞ்",
+            "ந்",
+            "ம்"
+          ],
+          "environment": "சுட்டு முன்",
+          "operation": "ஒத்த ஒற்று மிகுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-004",
+      "number": 4,
+      "concept": "ய, வ முன் வகர ஒற்று",
+      "type": "consonant_gemination",
+      "source_text": "ய வ முன்வரினே வகரம் ஒற்றும்.",
+      "interpretation_ta": "ய, வ ஆகியவை முன்வரும்போது வகரம் ஒற்றாகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_v",
+        "parameters": {
+          "trigger": [
+            "ய",
+            "வ"
+          ],
+          "operation": "வகரம் ஒற்றுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-005",
+      "number": 5,
+      "concept": "உயிர் முன் இயல்பு",
+      "type": "natural_joining",
+      "source_text": "உயிர்முன் வரினும் ஆயியல் திரியாது.",
+      "interpretation_ta": "உயிர் முன் வந்தாலும் கூறிய இயல்பு மாறாது.",
+      "formal_rule": {
+        "rule_type": "preserve_natural_joining",
+        "parameters": {
+          "environment": "உயிர் முன்",
+          "operation": "இயல்பு திரியாமை"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-006",
+      "number": 6,
+      "concept": "செய்யுளில் நீட்டல்",
+      "type": "poetic_lengthening",
+      "source_text": "நீட வருதல் செய்யுளுள் உரித்தே.",
+      "interpretation_ta": "செய்யுள் சூழலில் எழுத்து நீண்டு வருதல் உரியது.",
+      "formal_rule": {
+        "rule_type": "allow_lengthening",
+        "parameters": {
+          "context": "செய்யுள்",
+          "operation": "நீட வருதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-007",
+      "number": 7,
+      "concept": "சாவ செயஎன் எச்சத்தின் வகரம்",
+      "type": "consonant_elision",
+      "source_text": "சாவ என்னும் செயஎன் எச்சத்து\nஇறுதி வகரம் கெடுதலும் உரித்தே.",
+      "interpretation_ta": "சாவ என்னும் செயஎன் எச்சத்தின் இறுதி வகரம் கெடலாம்.",
+      "formal_rule": {
+        "rule_type": "delete_final_consonant",
+        "parameters": {
+          "form": "சாவ",
+          "class": "செயஎன் எச்சம்",
+          "target": "வகரம்",
+          "operation": "கெடுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-008",
+      "number": 8,
+      "concept": "இயல்பாக அமையும் எச்ச மற்றும் பெயர்வடிவங்கள்",
+      "type": "natural_joining",
+      "source_text": "அன்ன என்னும் உவமக் கிளவியும்\nஅண்மை சுட்டிய விளிநிலைக் கிளவியும்\nசெய்ம்மன என்னும் தொழிலிறு சொல்லும்\nஏவல் கண்ணிய வியங்கோட் கிளவியும்\nசெய்த என்னும் பெயரெஞ்சு கிளவியும்\nசெய்யிய என்னும் வினையெஞ்சு கிளவியும்\nஅம்ம என்னும் உரைப்பொருட் கிளவியும்\nபலவற்று இறுதிப் பெயர்க்கொடை உளப்பட\nஅன்றி அனைத்தும் இயல்பென மொழிப.",
+      "interpretation_ta": "அன்ன, அண்மைச் சுட்டிய விளிநிலை, செய்ம்மன, ஏவல் வியங்கோள், செய்த, செய்யிய, அம்ம மற்றும் பல பெயர்க்கொடை வடிவங்கள் இயல்பாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_natural_joining",
+        "parameters": {
+          "forms": [
+            "அன்ன",
+            "அண்மை சுட்டிய விளிநிலை",
+            "செய்ம்மன",
+            "ஏவல் வியங்கோள்",
+            "செய்த",
+            "செய்யிய",
+            "அம்ம",
+            "பலவற்று இறுதிப் பெயர்க்கொடை"
+          ],
+          "operation": "இயல்பு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-009",
+      "number": 9,
+      "concept": "வாழிய வடிவத்தின் யகரம்",
+      "type": "consonant_elision",
+      "source_text": "வாழிய என்னும் செயஎன் கிளவி\nஇறுதி யகரம் கெடுதலும் உரித்தே.",
+      "interpretation_ta": "வாழிய என்னும் செயஎன் கிளவியின் இறுதி யகரம் கெடலாம்.",
+      "formal_rule": {
+        "rule_type": "delete_final_consonant",
+        "parameters": {
+          "form": "வாழிய",
+          "target": "யகரம்",
+          "operation": "கெடுதல்"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-010",
+      "number": 10,
+      "concept": "உரையசைக் கிளவியின் நீட்டம்",
+      "type": "poetic_lengthening",
+      "source_text": "உரைப்பொருட் கிளவி நீட்டமும் வரையார்.",
+      "interpretation_ta": "உரையசைப் பொருளுடைய கிளவியின் நீட்டத்தையும் இலக்கணம் அனுமதிக்கிறது.",
+      "formal_rule": {
+        "rule_type": "allow_lengthening",
+        "parameters": {
+          "class": "உரையசைக் கிளவி",
+          "operation": "நீட்டம்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-011",
+      "number": 11,
+      "concept": "செய்யுள் தொடர்மொழியில் நீளும் இறுதிகள்",
+      "type": "poetic_lengthening",
+      "source_text": "பலவற்று இறுதி நீடுமொழி உளவே\nசெய்யுள் கண்ணிய தொடர்மொழி யான.",
+      "interpretation_ta": "செய்யுள் தொடர்புடைய தொடர்மொழிகளில் பலவகை இறுதிகள் நீண்டு வரலாம்.",
+      "formal_rule": {
+        "rule_type": "allow_lengthening",
+        "parameters": {
+          "context": "செய்யுள் தொடர்மொழி",
+          "scope": "பலவற்று இறுதி"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-012",
+      "number": 12,
+      "concept": "தொடரல்லாத இறுதியில் லகரம் றகரமாதல்",
+      "type": "consonant_transformation",
+      "source_text": "தொடர்அல் இறுதி தம்முன் தாம்வரின்\nலகரம் றகர ஒற்று ஆதலும் உரித்தே.",
+      "interpretation_ta": "தொடரல்லாத இறுதி தன்னையே மீண்டும் எதிர்கொள்ளும் சூழலில் லகரம் றகர ஒற்றாகலாம்.",
+      "formal_rule": {
+        "rule_type": "transform_consonant",
+        "parameters": {
+          "source": "லகரம்",
+          "target": "றகர ஒற்று",
+          "environment": "தொடர்அல் இறுதி தம்முன் தாம்வருதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-013",
+      "number": 13,
+      "concept": "வல்லெழுத்தின் இயற்கை உறழ்வு",
+      "type": "consonant_variation",
+      "source_text": "வல்லெழுத்து இயற்கை உறழத் தோன்றும்.",
+      "interpretation_ta": "வல்லெழுத்து இயல்பான நிலையில் மாறுபட்டு தோன்றலாம்.",
+      "formal_rule": {
+        "rule_type": "allow_consonant_variation",
+        "parameters": {
+          "class": "வல்லெழுத்து",
+          "operation": "உறழ்வு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-014",
+      "number": 14,
+      "concept": "வேற்றுமைச் சூழலிலும் அதே விதி",
+      "type": "case_rule_inheritance",
+      "source_text": "வேற்றுமைக் கண்ணும் அதன் ஓரற்றே.",
+      "interpretation_ta": "வேற்றுமைச் சூழலிலும் முன்னர் கூறிய வல்லெழுத்து இயற்கை விதியே பொருந்தும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "context": "வேற்றுமை",
+          "reference": "முன்னைய வல்லெழுத்து விதி"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-015",
+      "number": 15,
+      "concept": "மரப்பெயர்களில் மெல்லெழுத்து மிகுதல்",
+      "type": "consonant_gemination",
+      "source_text": "மரப்பெயர்க் கிளவி மெல்லெழுத்து மிகுமே.",
+      "interpretation_ta": "மரப்பெயர் கிளவிகளுடன் மெல்லெழுத்து மிகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_nasal",
+        "parameters": {
+          "class": "மரப்பெயர்",
+          "operation": "மெல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-016",
+      "number": 16,
+      "concept": "மகப்பெயருக்கு இன் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "மகப்பெயர்க் கிளவிக்கு இன்னே சாரியை.",
+      "interpretation_ta": "மகப்பெயர் கிளவிக்கு இன் சாரியை அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "class": "மகப்பெயர்",
+          "sariyai": "இன்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-017",
+      "number": 17,
+      "concept": "அத்து சாரியையின் வரம்பின்மை",
+      "type": "sariyai_scope",
+      "source_text": "அத்து அவண் வரினும் வரைநிலை இன்றே.",
+      "interpretation_ta": "அத்து சாரியை அந்தச் சூழலில் வந்தாலும் வரம்பு விதிக்கப்படாது.",
+      "formal_rule": {
+        "rule_type": "allow_sariyai",
+        "parameters": {
+          "sariyai": "அத்து",
+          "operation": "வரைநிலை இன்மை"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-018",
+      "number": 18,
+      "concept": "பலவற்று இறுதியின் உருபியல் நிலை",
+      "type": "morphological_invariance",
+      "source_text": "பலவற்று இறுதி உருபியல் நிலையும்.",
+      "interpretation_ta": "பலவற்று இறுதிகள் உருபியல் நிலையைப் பெறுகின்றன.",
+      "formal_rule": {
+        "rule_type": "preserve_morphological_state",
+        "parameters": {
+          "class": "பலவற்று இறுதி",
+          "operation": "உருபியல் நிலை"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-019",
+      "number": 19,
+      "concept": "ஆகார இறுதி அகர இயல்பு",
+      "type": "vowel_alternation",
+      "source_text": "ஆகார இறுதி அகர இயற்றே.",
+      "interpretation_ta": "ஆகாரத்தில் முடியும் இறுதி அகர இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "map_vowel_quality",
+        "parameters": {
+          "source": "ஆகாரம்",
+          "target": "அகர இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-020",
+      "number": 20,
+      "concept": "செய்யா வினையெஞ்சின் இயல்பு",
+      "type": "verbal_participle_invariance",
+      "source_text": "செய்யா என்னும் வினையெஞ்சு கிளவியும்\nஅவ்இயல் திரியாது என்மனார் புலவர்.",
+      "interpretation_ta": "செய்யா என்னும் வினையெஞ்சுக் கிளவி அந்த இயல்பிலிருந்து திரியாது.",
+      "formal_rule": {
+        "rule_type": "preserve_form",
+        "parameters": {
+          "form": "செய்யா",
+          "class": "வினையெஞ்சு",
+          "operation": "திரிபு இன்மை"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-021",
+      "number": 21,
+      "concept": "உம்மை நீங்கிய இருபெயர்த் தொகையில் அகரம்",
+      "type": "compound_vowel_insertion",
+      "source_text": "உம்மை எஞ்சிய இருபெயர்த் தொகைமொழி\nமெய்ம்மையாக அகரம் மிகுமே.",
+      "interpretation_ta": "உம்மை நீங்கிய இருபெயர்த் தொகைமொழியில் அகரம் மெய்ம்மையாக மிகும்.",
+      "formal_rule": {
+        "rule_type": "insert_vowel",
+        "parameters": {
+          "class": "உம்மை எஞ்சிய இருபெயர்த் தொகை",
+          "vowel": "அ",
+          "operation": "மெய்ம்மையாக மிகுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-022",
+      "number": 22,
+      "concept": "ஆ, மா, வினா மற்றும் ஏவல் வடிவங்களின் இயல்பு",
+      "type": "natural_joining",
+      "source_text": "ஆவும் மாவும் விளிப்பெயர்க் கிளவியும்\nயாஎன் வினாவும் பலவற்று இறுதியும்\nஏவல் குறித்த உரையசை மியாவும்\nதன்தொழில் உரைக்கும் வினாவின் கிளவியொடு\nஅன்றி அனைத்தும் இயல்பென மொழிப.",
+      "interpretation_ta": "ஆ, மா, விளிப்பெயர், யா வினா, பலவற்று இறுதி, ஏவல் உரையசை, தன்தொழில் வினா ஆகியவை இயல்பாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_natural_joining",
+        "parameters": {
+          "forms": [
+            "ஆ",
+            "மா",
+            "விளிப்பெயர்",
+            "யா வினா",
+            "பலவற்று இறுதி",
+            "ஏவல் உரையசை",
+            "தன்தொழில் வினா"
+          ],
+          "operation": "இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-023",
+      "number": 23,
+      "concept": "வேற்றுமைச் சூழலில் முன்னைய விதி",
+      "type": "case_rule_inheritance",
+      "source_text": "வேற்றுமைக் கண்ணும் அதன் ஓரற்றே.",
+      "interpretation_ta": "வேற்றுமைச் சூழலிலும் முன்னர் கூறிய இயல்பே பொருந்தும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "context": "வேற்றுமை",
+          "reference": "முன்னைய விதி"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-024",
+      "number": 24,
+      "concept": "குறியதன் முன் அகரம்",
+      "type": "vowel_insertion",
+      "source_text": "குறியதன் முன்னரும் ஓரெழுத்து மொழிக்கும்\nஅறியத் தோன்றும் அகரக் கிளவி.",
+      "interpretation_ta": "குறில் எழுத்துக்கு முன்பும் ஓரெழுத்து மொழிக்கும் அகரக் கிளவி தோன்றும்.",
+      "formal_rule": {
+        "rule_type": "insert_vowel",
+        "parameters": {
+          "environment": [
+            "குறியதன் முன்",
+            "ஓரெழுத்து மொழி"
+          ],
+          "vowel": "அ"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-025",
+      "number": 25,
+      "concept": "இரா சொல்லில் அகரம் இன்மை",
+      "type": "vowel_blocking",
+      "source_text": "இரா என் கிளவிக்கு அகரம் இல்லை.",
+      "interpretation_ta": "இரா என்னும் சொல்லுக்கு அகரம் சேராது.",
+      "formal_rule": {
+        "rule_type": "block_vowel_insertion",
+        "parameters": {
+          "word": "இரா",
+          "blocked": "அகரம்"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-026",
+      "number": 26,
+      "concept": "நிலா சொல்லுக்கு அத்து சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "நிலாவென் கிளவி அத்தொடு சிவணும்.",
+      "interpretation_ta": "நிலா என்னும் சொல் அத்து சாரியுடன் புணரும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "word": "நிலா",
+          "sariyai": "அத்து"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-027",
+      "number": 27,
+      "concept": "யாமரம், பிடா, தளா ஆகியவற்றில் மெல்லெழுத்து",
+      "type": "consonant_gemination",
+      "source_text": "யாமரக் கிளவியும் பிடாவும் தளாவும்\nஆமுப் பெயரும் மெல்லெழுத்து மிகுமே.",
+      "interpretation_ta": "யாமரம், பிடா, தளா மற்றும் ஆமுப் பெயர்கள் மெல்லெழுத்து மிகுதலைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "geminate_nasal",
+        "parameters": {
+          "forms": [
+            "யாமரம்",
+            "பிடா",
+            "தளா",
+            "ஆமுப் பெயர்"
+          ],
+          "operation": "மெல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-028",
+      "number": 28,
+      "concept": "வல்லெழுத்து மிகுதலின் அனுமதி",
+      "type": "consonant_gemination_variation",
+      "source_text": "வல்லெழுத்து மிகினும் மானம் இல்லை.",
+      "interpretation_ta": "வல்லெழுத்து மிகுந்தாலும் குற்றமாகாது என்கிறது.",
+      "formal_rule": {
+        "rule_type": "allow_gemination",
+        "parameters": {
+          "class": "வல்லெழுத்து",
+          "operation": "மிகுதல் அனுமதி"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-029",
+      "number": 29,
+      "concept": "மாமரம், ஆ, மா வடிவங்களின் மாற்றம்",
+      "type": "noun_specific_alternation",
+      "source_text": "மாமரக் கிளவியும் ஆவும் மாவும்\nஆமுப் பெயரும் அவற்று ஓரன்ன\nஅகரம் வல்லெழுத்து அவை அவண் நிலையா\nனகரம் ஒற்றும் ஆவும் மாவும்",
+      "interpretation_ta": "மாமரம், ஆ, மா போன்ற சொற்களில் அகரம் மற்றும் வல்லெழுத்து நிலை மாறுபடும்; ஆ, மா வடிவங்களில் னகர ஒற்று தோன்றும் என்கிறது.",
+      "formal_rule": {
+        "rule_type": "conditional_consonant_alternation",
+        "parameters": {
+          "forms": [
+            "மாமரம்",
+            "ஆ",
+            "மா"
+          ],
+          "operations": [
+            "அகரம்/வல்லெழுத்து நிலை மாறுதல்",
+            "ஆ, மா முன் னகர ஒற்று"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-030",
+      "number": 30,
+      "concept": "ஆன் ஒற்றின் அகரத்துடன் நிலை",
+      "type": "consonant_vowel_joining",
+      "source_text": "ஆன்ஒற்று அகரமொடு நிலையிடன் உடைத்தே.",
+      "interpretation_ta": "ஆன் ஒற்று அகரத்துடன் நிலைபெறும் இடம் உண்டு.",
+      "formal_rule": {
+        "rule_type": "join_consonant_vowel",
+        "parameters": {
+          "form": "ஆன் ஒற்று",
+          "following": "அகரம்",
+          "operation": "நிலைபெறுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-031",
+      "number": 31,
+      "concept": "ஆன் முன் ஈகார பகரத்தின் குறுகல்",
+      "type": "vowel_shortening",
+      "source_text": "ஆன்முன் வரூஉம் ஈகார பகரம்\nதான்மிகத் தோன்றிக் குறுகலும் உரித்தே.",
+      "interpretation_ta": "ஆன் முன் வரும் ஈகார பகரம் மிகுந்து பின்னர் குறுகலாம்.",
+      "formal_rule": {
+        "rule_type": "lengthening_then_shortening",
+        "parameters": {
+          "environment": "ஆன் முன்",
+          "segment": "ஈகார பகரம்",
+          "operations": [
+            "மிகுதல்",
+            "குறுகுதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-032",
+      "number": 32,
+      "concept": "குறியதன் இறுதிச் சினை உகரம்",
+      "type": "vowel_insertion",
+      "source_text": "குறியதன் இறுதிச் சினைகெட உகரம்\nஅறிய வருதல் செய்யுளுள் உரித்தே.",
+      "interpretation_ta": "குறில் இறுதிச் சினை கெடும் சூழலில் உகரம் தோன்றுவது செய்யுளில் உரியது.",
+      "formal_rule": {
+        "rule_type": "insert_vowel",
+        "parameters": {
+          "environment": "குறியதன் இறுதிச் சினை கெடுதல்",
+          "vowel": "உ",
+          "context": "செய்யுள்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-033",
+      "number": 33,
+      "concept": "இகர ஈற்றுப் பெயருக்கு வல்லெழுத்து மிகுதல்",
+      "type": "consonant_gemination",
+      "source_text": "இகர இறுதிப் பெயர்நிலை முன்னர்\nவேற்றுமை ஆயின் வல்லெழுத்து மிகுமே.",
+      "interpretation_ta": "இகரத்தில் முடியும் பெயர்நிலைக்கு வேற்றுமை உருபு சேரும்போது வல்லெழுத்து மிகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_consonant",
+        "parameters": {
+          "noun_final": "இகரம்",
+          "context": "வேற்றுமை",
+          "operation": "வல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-034",
+      "number": 34,
+      "concept": "இனி, அணி, காலம், இடம் மற்றும் வினையெஞ்சு",
+      "type": "morphological_class",
+      "source_text": "இனி அணி என்னும் காலையும் இடனும்\nவினையெஞ்சு கிளவியும் சுட்டும் அன்ன.",
+      "interpretation_ta": "இனி, அணி என்னும் காலம்/இடம் சார்ந்த சொற்களும் வினையெஞ்சு, சுட்டு ஆகியவற்றைப் போன்ற இயல்பைப் பெறுகின்றன.",
+      "formal_rule": {
+        "rule_type": "inherit_morphological_pattern",
+        "parameters": {
+          "forms": [
+            "இனி",
+            "அணி",
+            "காலம்",
+            "இடம்",
+            "வினையெஞ்சு",
+            "சுட்டு"
+          ],
+          "operation": "ஒத்த இயல்பு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-035",
+      "number": 35,
+      "concept": "இன்றி வினையெஞ்சின் இகரம் உகரமாதல்",
+      "type": "vowel_alternation",
+      "source_text": "இன்றி என்னும் வினையெஞ்சு இறுதி\nநின்ற இகரம் உகரம் ஆதல்\nதொன்றியல் மருங்கின் செய்யுளுள் உரித்தே.",
+      "interpretation_ta": "இன்றி என்னும் வினையெஞ்சின் இறுதி இகரம் உகரமாக மாறுவது பழமையான செய்யுள் வழக்கில் உரியது.",
+      "formal_rule": {
+        "rule_type": "change_vowel",
+        "parameters": {
+          "form": "இன்றி",
+          "source": "இகரம்",
+          "target": "உகரம்",
+          "context": "செய்யுள்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-036",
+      "number": 36,
+      "concept": "சுட்டின் இயல்பு",
+      "type": "deictic_invariance",
+      "source_text": "சுட்டின் இயற்கை முன் கிளந்தற்றே.",
+      "interpretation_ta": "சுட்டுச் சொற்களின் இயல்பு முன்னர் கூறிய விதியை ஒத்ததாகும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "class": "சுட்டு",
+          "reference": "முன்னர் கூறிய இயல்பு"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-037",
+      "number": 37,
+      "concept": "பதக்கு முன் தூணி வடிவம்",
+      "type": "measure_noun_morphology",
+      "source_text": "பதக்கு முன்வரினே தூணிக் கிளவி\nமுதல் கிளந்து எடுத்த வேற்றுமை இயற்றே.",
+      "interpretation_ta": "பதக்கு முன் வரும்போது தூணி என்னும் அளவுச் சொல் முதல் கிளந்த வேற்றுமை இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "measure_word_alternation",
+        "parameters": {
+          "trigger": "பதக்கு முன்",
+          "measure_word": "தூணி",
+          "operation": "வேற்றுமை இயல்பு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-038",
+      "number": 38,
+      "concept": "உரி முன் நாழி சொல்லின் இகரம்",
+      "type": "measure_noun_morphology",
+      "source_text": "உரிவரு காலை நாழிக் கிளவி\nஇறுதி இகரம் மெய்யொடும் கெடுமே\nடகாரம் ஒற்றும் ஆவயினான.",
+      "interpretation_ta": "உரி வரும்போது நாழி சொல்லின் இறுதி இகரம் மெய்யுடன் கெட்டு டகரம் ஒற்றாகும்.",
+      "formal_rule": {
+        "rule_type": "delete_vowel_and_geminate",
+        "parameters": {
+          "trigger": "உரி",
+          "word": "நாழி",
+          "operations": [
+            "இறுதி இகரம் மெய்யுடன் கெடுதல்",
+            "டகரம் ஒற்றுதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-039",
+      "number": 39,
+      "concept": "பனி காலவேற்றுமைக்கு அத்து/இன் சாரியை",
+      "type": "sariyai_variation",
+      "source_text": "பனிஎன வரூஉம் காலவேற்றுமைக்கு\nஅத்தும் இன்னும் சாரியை ஆகும்.",
+      "interpretation_ta": "பனி என்னும் காலவேற்றுமைச் சொல்லுக்கு அத்து, இன் ஆகிய சாரியைகள் அமையும்.",
+      "formal_rule": {
+        "rule_type": "allow_sariyai_variants",
+        "parameters": {
+          "word": "பனி",
+          "context": "காலவேற்றுமை",
+          "sariyai": [
+            "அத்து",
+            "இன்"
+          ]
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-040",
+      "number": 40,
+      "concept": "வளி என்னும் பூதச் சொல்",
+      "type": "natural_joining",
+      "source_text": "வளிஎன வரூஉம் பூதக் கிளவியும்\nஅவ்இயல் நிலையல் செவ்விது என்ப.",
+      "interpretation_ta": "வளி என்னும் பூதக் கிளவி அந்த இயல்பிலேயே நிலைபெறுவது பொருத்தமானது.",
+      "formal_rule": {
+        "rule_type": "preserve_natural_joining",
+        "parameters": {
+          "word": "வளி",
+          "class": "பூதக் கிளவி",
+          "operation": "இயல்பு நிலை"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-041",
+      "number": 41,
+      "concept": "உதி மரப்பெயரில் மெல்லெழுத்து",
+      "type": "consonant_gemination",
+      "source_text": "உதிமரக் கிளவி மெல்லெழுத்து மிகுமே.",
+      "interpretation_ta": "உதி மரப்பெயருடன் மெல்லெழுத்து மிகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_nasal",
+        "parameters": {
+          "word": "உதி மரம்",
+          "operation": "மெல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-042",
+      "number": 42,
+      "concept": "புளி மரப்பெயருக்கு அம்மு சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "புளிமரக் கிளவிக்கு அம்மே சாரியை.",
+      "interpretation_ta": "புளி மரப்பெயருக்கு அம்மு சாரியை அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "word": "புளி மரம்",
+          "sariyai": "அம்மு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-043",
+      "number": 43,
+      "concept": "ஏனைய புளிப்பெயர்களில் மெல்லெழுத்து",
+      "type": "consonant_gemination",
+      "source_text": "ஏனைப் புளிப்பெயர் மெல்லெழுத்து மிகுமே.",
+      "interpretation_ta": "புளி வகையைச் சேர்ந்த பிற பெயர்களில் மெல்லெழுத்து மிகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_nasal",
+        "parameters": {
+          "class": "ஏனைப் புளிப்பெயர்",
+          "operation": "மெல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-044",
+      "number": 44,
+      "concept": "வல்லெழுத்து மிகுதல் வழக்கின் அடிப்படையில்",
+      "type": "usage_condition",
+      "source_text": "வல்லெழுத்து மிகினும் மானம் இல்லை\nஒல்வழி அறிதல் வழக்கத்தான.",
+      "interpretation_ta": "வல்லெழுத்து மிகுந்தாலும் குற்றமில்லை; அது ஒல்வழி/வழக்கின் அடிப்படையில் அறியப்பட வேண்டும்.",
+      "formal_rule": {
+        "rule_type": "allow_gemination_by_usage",
+        "parameters": {
+          "operation": "வல்லெழுத்து மிகுதல்",
+          "conditioning": "வழக்கு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-045",
+      "number": 45,
+      "concept": "நாள் முன் தொழில்நிலைக் கிளவிக்கு ஆன்",
+      "type": "sariyai_selection",
+      "source_text": "நாள்முன் தோன்றும் தொழில்நிலைக் கிளவிக்கு\nஆன் இடைவருதல் ஐயம் இன்றே.",
+      "interpretation_ta": "நாள் முன் வரும் தொழில்நிலைக் கிளவிக்கு ஆன் இடைநிலை வருவது உறுதியானது.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "environment": "நாள் முன் தொழில்நிலைக் கிளவி",
+          "infix": "ஆன்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-046",
+      "number": 46,
+      "concept": "திங்கள் முன் இக்கு சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "திங்கள் முன்வரின் இக்கே சாரியை.",
+      "interpretation_ta": "திங்கள் முன் வரும்போது இக்கு சாரியை அமையும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "environment": "திங்கள் முன்",
+          "sariyai": "இக்கு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-047",
+      "number": 47,
+      "concept": "ஈகார இறுதி ஆகார இயல்பு",
+      "type": "vowel_alternation",
+      "source_text": "ஈகார இறுதி ஆகார இயற்றே.",
+      "interpretation_ta": "ஈகாரத்தில் முடியும் இறுதி ஆகார இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "map_vowel_quality",
+        "parameters": {
+          "source": "ஈகாரம்",
+          "target": "ஆகார இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-048",
+      "number": 48,
+      "concept": "நீ, இடக்கர், மீ ஆகிய சொற்கள்",
+      "type": "consonant_natural_joining",
+      "source_text": "நீஎன் பெயரும் இடக்கர்ப் பெயரும்\nமீஎன மரீஇய இடம்வரை கிளவியும்\nஆவயின் வல்லெழுத்து இயற்கை ஆகும்.",
+      "interpretation_ta": "நீ, இடக்கர்ப் பெயர், மீ என மருவிய இடம்வரைச் சொற்களுக்கு வல்லெழுத்து இயல்பாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_consonant_naturalness",
+        "parameters": {
+          "forms": [
+            "நீ",
+            "இடக்கர்ப் பெயர்",
+            "மீ"
+          ],
+          "class": "இடம்வரை கிளவி",
+          "operation": "வல்லெழுத்து இயற்கை"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-049",
+      "number": 49,
+      "concept": "இடம்வரை கிளவிக்கு வல்லெழுத்து மிகுதல்",
+      "type": "consonant_gemination",
+      "source_text": "இடம்வரை கிளவிமுன் வல்லெழுத்து மிகூஉம்\nஉடனிலை மொழியும் உளவென மொழிப.",
+      "interpretation_ta": "இடம்வரை கிளவிக்கு முன் வல்லெழுத்து மிகும் உடனிலை மொழிகளும் உள்ளன.",
+      "formal_rule": {
+        "rule_type": "allow_gemination",
+        "parameters": {
+          "class": "இடம்வரை கிளவி",
+          "operation": "வல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-050",
+      "number": 50,
+      "concept": "வேற்றுமையில் முன்னைய வல்லெழுத்து இயல்பு",
+      "type": "case_rule_inheritance",
+      "source_text": "வேற்றுமைக் கண்ணும் அதன் ஓரற்றே.",
+      "interpretation_ta": "வேற்றுமைச் சூழலிலும் முன்னர் கூறிய வல்லெழுத்து விதியே பொருந்தும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "context": "வேற்றுமை",
+          "reference": "முன்னைய வல்லெழுத்து இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-051",
+      "number": 51,
+      "concept": "நீ என்னும் பெயரின் உருபியல் நிலை",
+      "type": "pronoun_morphology",
+      "source_text": "நீஎன் ஒரு பெயர் உருபியல் நிலையும்\nஆவயின் வல்லெழுத்து இயற்கை ஆகும்.",
+      "interpretation_ta": "நீ என்னும் பெயர் உருபியல் நிலையில் வல்லெழுத்து இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "preserve_consonant_naturalness",
+        "parameters": {
+          "word": "நீ",
+          "operation": "வல்லெழுத்து இயற்கை"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-052",
+      "number": 52,
+      "concept": "உகர இறுதி அகர இயல்பு",
+      "type": "vowel_alternation",
+      "source_text": "உகர இறுதி அகர இயற்றே.",
+      "interpretation_ta": "உகரத்தில் முடியும் இறுதி அகர இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "map_vowel_quality",
+        "parameters": {
+          "source": "உகரம்",
+          "target": "அகர இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-053",
+      "number": 53,
+      "concept": "சுட்டின் முன் அதே தொழிற்பாடு",
+      "type": "deictic_rule_inheritance",
+      "source_text": "சுட்டின் முன்னரும் அத்தொழிற்று ஆகும்.",
+      "interpretation_ta": "சுட்டுச் சொல்லுக்கு முன்பும் முன்னர் கூறிய அதே தொழிற்பாடு நிகழும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "context": "சுட்டு முன்",
+          "reference": "முன்னைய விதி"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-054",
+      "number": 54,
+      "concept": "ஏனைய வடிவங்களில் மேல்நிலை இயல்பு",
+      "type": "natural_joining",
+      "source_text": "ஏனவை வரினே மேல்நிலை இயல்பே.",
+      "interpretation_ta": "மற்ற வடிவங்கள் வந்தால் மேல்நிலை இயல்பு தொடரும்.",
+      "formal_rule": {
+        "rule_type": "preserve_natural_joining",
+        "parameters": {
+          "scope": "ஏனைய வடிவங்கள்",
+          "operation": "மேல்நிலை இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-055",
+      "number": 55,
+      "concept": "சுட்டுமுதல் இறுதியின் இயல்பு",
+      "type": "deictic_invariance",
+      "source_text": "சுட்டுமுதல் இறுதி இயல்பு ஆகும்மே.",
+      "interpretation_ta": "சுட்டுமுதல் இறுதி இயல்பாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_form",
+        "parameters": {
+          "class": "சுட்டுமுதல் இறுதி",
+          "operation": "இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-056",
+      "number": 56,
+      "concept": "அன்று, ஐ வரும்போது செய்யுள் மாற்றம்",
+      "type": "poetic_vowel_alternation",
+      "source_text": "அன்று வருகாலை ஆ ஆகுதலும்\nஐ வருகாலை மெய்வரைந்து கெடுதலும்\nசெய்யுள் மருங்கின் உரித்தென மொழிப.",
+      "interpretation_ta": "செய்யுள் வழக்கில் அன்று வரும்போது ஆ ஆகுதல்; ஐ வரும்போது மெய் வரைந்து கெடுதல் நிகழலாம்.",
+      "formal_rule": {
+        "rule_type": "poetic_form_change",
+        "parameters": {
+          "triggers": [
+            "அன்று",
+            "ஐ"
+          ],
+          "operations": [
+            "அன்று → ஆ",
+            "ஐ வரும்போது மெய் வரைந்து கெடுதல்"
+          ],
+          "context": "செய்யுள்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-057",
+      "number": 57,
+      "concept": "வேற்றுமையில் அதே விதி",
+      "type": "case_rule_inheritance",
+      "source_text": "வேற்றுமைக் கண்ணும் அதன் ஓரற்றே.",
+      "interpretation_ta": "வேற்றுமைச் சூழலிலும் முன்னர் கூறிய விதியே பொருந்தும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "context": "வேற்றுமை",
+          "reference": "முன்னைய விதி"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-058",
+      "number": 58,
+      "concept": "எரு, செரு வடிவங்களின் அம்மு சாரியை",
+      "type": "sariyai_and_consonant_change",
+      "source_text": "எருவும் செருவும் அம்மொடு சிவணித்\nதிரிபு இடன் உடைய தெரியும்காலை\nஅம்மின் மகரம் செருவயின் கெடுமே\nதம்ஒற்று மிகூஉம் வல்லெழுத்து இயற்கை.",
+      "interpretation_ta": "எரு, செரு ஆகியவை அம்மு சாரியுடன் புணரும்போது செரு சூழலில் அம்மின் மகரம் கெட்டு, வல்லெழுத்து ஒற்று மிகும்.",
+      "formal_rule": {
+        "rule_type": "conditional_sariyai_change",
+        "parameters": {
+          "forms": [
+            "எரு",
+            "செரு"
+          ],
+          "sariyai": "அம்மு",
+          "operations": [
+            "மகரம் கெடுதல்",
+            "வல்லெழுத்து ஒற்று மிகுதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-059",
+      "number": 59,
+      "concept": "ழகர உகரத்தின் நீட்டம்",
+      "type": "vowel_lengthening",
+      "source_text": "ழகர உகரம் நீடு இடன் உடைத்தே\nஉகரம் வருதல் ஆவயினான.",
+      "interpretation_ta": "ழகர உகரம் நீண்டு வரக்கூடிய இடம் உண்டு; உகரம் வருதலும் உரியது.",
+      "formal_rule": {
+        "rule_type": "allow_vowel_lengthening",
+        "parameters": {
+          "segment": "ழகர உகரம்",
+          "operations": [
+            "நீடுதல்",
+            "உகரம் வருதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-060",
+      "number": 60,
+      "concept": "ஒடு மரக்கிளவி உதிமர இயல்பு",
+      "type": "noun_pattern_inheritance",
+      "source_text": "ஒடு மரக்கிளவி உதிமர இயற்றே.",
+      "interpretation_ta": "ஒடு மரக்கிளவி, உதி மரத்தின் இயல்பைப் போன்றதாகும்.",
+      "formal_rule": {
+        "rule_type": "inherit_noun_pattern",
+        "parameters": {
+          "class": "ஒடு மரக்கிளவி",
+          "reference": "உதி மர இயல்பு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-061",
+      "number": 61,
+      "concept": "சுட்டுமுதல் இறுதி உருபியல் நிலை",
+      "type": "deictic_morphology",
+      "source_text": "சுட்டுமுதல் இறுதி உருபியல் நிலையும்\nஒற்று இடைமிகா வல்லெழுத்து இயற்கை.",
+      "interpretation_ta": "சுட்டுமுதல் இறுதி உருபியல் நிலையைப் பெறும்; வல்லெழுத்து இயல்பாக வந்தாலும் ஒற்று இடையில் மிகாது.",
+      "formal_rule": {
+        "rule_type": "preserve_form_without_gemination",
+        "parameters": {
+          "class": "சுட்டுமுதல் இறுதி",
+          "operation": "வல்லெழுத்து இயல்பு",
+          "blocked": "ஒற்று இடை மிகுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-062",
+      "number": 62,
+      "concept": "ஊகார இறுதி ஆகார இயல்பு",
+      "type": "vowel_alternation",
+      "source_text": "ஊகார இறுதி ஆகார இயற்றே.",
+      "interpretation_ta": "ஊகாரத்தில் முடியும் இறுதி ஆகார இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "map_vowel_quality",
+        "parameters": {
+          "source": "ஊகாரம்",
+          "target": "ஆகார இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-063",
+      "number": 63,
+      "concept": "வினையெஞ்சு, முன்னிலை மொழிகளின் வரையறை",
+      "type": "morphological_scope",
+      "source_text": "வினையெஞ்சு கிளவிக்கும் முன்னிலை மொழிக்கும்\nநினையும் காலை அவ்வகை வரையார்.",
+      "interpretation_ta": "வினையெஞ்சுக் கிளவிக்கும் முன்னிலை மொழிக்கும் இவ்வகை மாற்றங்கள் பொருந்தும் சூழல் வரையறுக்கப்படுகிறது.",
+      "formal_rule": {
+        "rule_type": "define_rule_scope",
+        "parameters": {
+          "classes": [
+            "வினையெஞ்சு",
+            "முன்னிலை மொழி"
+          ],
+          "operation": "அவ்வகை வரையறை"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-064",
+      "number": 64,
+      "concept": "வேற்றுமையில் அதே விதி",
+      "type": "case_rule_inheritance",
+      "source_text": "வேற்றுமைக் கண்ணும் அதன் ஓரற்றே.",
+      "interpretation_ta": "வேற்றுமைச் சூழலிலும் முன்னர் கூறிய விதியே பொருந்தும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "context": "வேற்றுமை",
+          "reference": "முன்னைய விதி"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-065",
+      "number": 65,
+      "concept": "குற்றெழுத்து மற்றும் ஓரெழுத்து மொழியில் உகரம்",
+      "type": "vowel_retention",
+      "source_text": "குற்றெழுத்து இம்பரும் ஓரெழுத்து மொழிக்கும்\nநிற்றல் வேண்டும் உகரக் கிளவி.",
+      "interpretation_ta": "குற்றெழுத்து இம்பர் மற்றும் ஓரெழுத்து மொழிக்கு உகரக் கிளவி நிலைபெற வேண்டும்.",
+      "formal_rule": {
+        "rule_type": "retain_vowel",
+        "parameters": {
+          "contexts": [
+            "குற்றெழுத்து இம்பர்",
+            "ஓரெழுத்து மொழி"
+          ],
+          "vowel": "உகரம்",
+          "operation": "நிற்றல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-066",
+      "number": 66,
+      "concept": "பூ என்னும் பெயரின் வல்லெழுத்து மிகுதல்",
+      "type": "noun_consonant_gemination",
+      "source_text": "பூஎன் ஒருபெயர் ஆயியல்பு இன்றே\nஆவயின் வல்லெழுத்து மிகுதலும் உரித்தே.",
+      "interpretation_ta": "பூ என்னும் பெயர் பொதுவான இயல்பிலிருந்து மாறுபட்டு வல்லெழுத்து மிகுதலையும் பெறலாம்.",
+      "formal_rule": {
+        "rule_type": "allow_gemination",
+        "parameters": {
+          "word": "பூ",
+          "operation": "வல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-067",
+      "number": 67,
+      "concept": "ஊ என்னும் பெயர் ஆவுடன் புணர்தல்",
+      "type": "noun_joining",
+      "source_text": "ஊஎன் ஒருபெயர் ஆவொடு சிவணும்.",
+      "interpretation_ta": "ஊ என்னும் பெயர் ஆவுடன் புணரும்.",
+      "formal_rule": {
+        "rule_type": "join_noun_forms",
+        "parameters": {
+          "word": "ஊ",
+          "following": "ஆ",
+          "operation": "சிவணல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-068",
+      "number": 68,
+      "concept": "அக்கு சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "அக்குஎன் சாரியை பெறுதலும் உரித்தே\nதக்கவழி அறிதல் வழக்கத் தான.",
+      "interpretation_ta": "அக்கு சாரியை பெறுவதும் உரியது; வழக்கின் அடிப்படையில் அறிய வேண்டும்.",
+      "formal_rule": {
+        "rule_type": "allow_sariyai",
+        "parameters": {
+          "sariyai": "அக்கு",
+          "conditioning": "வழக்கு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-069",
+      "number": 69,
+      "concept": "ஆடூஉ, மகடூஉ பெயர்களுக்கு இன் இடைநிலை",
+      "type": "sariyai_selection",
+      "source_text": "ஆடூஉ மகடூஉ ஆயிரு பெயர்க்கும்\nஇன்இடை வரினும் மானம் இல்லை.",
+      "interpretation_ta": "ஆடூஉ, மகடூஉ ஆகிய இரு பெயர்களுக்கும் இன் இடைநிலை வந்தாலும் குற்றமில்லை.",
+      "formal_rule": {
+        "rule_type": "allow_sariyai",
+        "parameters": {
+          "forms": [
+            "ஆடூஉ",
+            "மகடூஉ"
+          ],
+          "infix": "இன்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-070",
+      "number": 70,
+      "concept": "எ, ஒ ஈற்றின் வரம்பு",
+      "type": "vowel_final_constraint",
+      "source_text": "எகர ஒகரம் பெயர்க்கு ஈறு ஆகா\nமுன்னிலை மொழிய என்மனார் புலவர்\nதேற்றமும் சிறப்பும் அல்வழியான.",
+      "interpretation_ta": "எகரம், ஒகரம் பெயரின் இறுதியாக வராது; முன்னிலை மொழியில் தேற்றம், சிறப்பு ஆகிய அல்வழிச் சூழல்கள் குறிப்பிடப்படுகின்றன.",
+      "formal_rule": {
+        "rule_type": "restrict_word_final_vowels",
+        "parameters": {
+          "vowels": [
+            "எ",
+            "ஒ"
+          ],
+          "class": "பெயர்",
+          "constraint": "பெயருக்கு ஈறாகாமை"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-071",
+      "number": 71,
+      "concept": "தேற்ற எகரத்தின் வல்லெழுத்து இயல்பு",
+      "type": "vowel_final_joining",
+      "source_text": "தேற்ற எகரமும் சிறப்பின் ஒவ்வும்\nமேற்கூறு இயற்கை வல்லெழுத்து மிகா.",
+      "interpretation_ta": "தேற்ற எகரமும் சிறப்பின் ஒவ்வும்; மேலே கூறிய இயல்பில் வல்லெழுத்து மிகாது.",
+      "formal_rule": {
+        "rule_type": "preserve_without_gemination",
+        "parameters": {
+          "form": "தேற்ற எகரம்",
+          "operation": "வல்லெழுத்து மிகாமை"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-072",
+      "number": 72,
+      "concept": "ஏகார இறுதி ஊகார இயல்பு",
+      "type": "vowel_alternation",
+      "source_text": "ஏகார இறுதி ஊகார இயற்றே.",
+      "interpretation_ta": "ஏகாரத்தில் முடியும் இறுதி ஊகார இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "map_vowel_quality",
+        "parameters": {
+          "source": "ஏகாரம்",
+          "target": "ஊகார இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-073",
+      "number": 73,
+      "concept": "மாறுகொள் எச்சம், வினா, எண்",
+      "type": "consonant_natural_joining",
+      "source_text": "மாறுகொள் எச்சமும் வினாவும் எண்ணும்\nகூறிய வல்லெழுத்து இயற்கை ஆகும்.",
+      "interpretation_ta": "மாறுகொள் எச்சம், வினாச் சொற்கள், எண்கள் ஆகியவற்றில் கூறிய வல்லெழுத்து இயல்பு அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_consonant_naturalness",
+        "parameters": {
+          "classes": [
+            "மாறுகொள் எச்சம்",
+            "வினா",
+            "எண்"
+          ],
+          "operation": "வல்லெழுத்து இயற்கை"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-074",
+      "number": 74,
+      "concept": "வேற்றுமையில் அதே வல்லெழுத்து இயல்பு",
+      "type": "case_rule_inheritance",
+      "source_text": "வேற்றுமைக் கண்ணும் அதன் ஓரற்றே.",
+      "interpretation_ta": "வேற்றுமைச் சூழலிலும் முன்னர் கூறிய வல்லெழுத்து இயல்பே பொருந்தும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "context": "வேற்றுமை",
+          "reference": "முன்னைய விதி"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-075",
+      "number": 75,
+      "concept": "ஏ என்னும் இறுதிக்கு எகரம்",
+      "type": "vowel_insertion",
+      "source_text": "ஏஎன் இறுதிக்கு எகரம் வருமே.",
+      "interpretation_ta": "ஏ என முடியும் சொல்லின் இறுதிக்கு எகரம் வரும்.",
+      "formal_rule": {
+        "rule_type": "insert_vowel",
+        "parameters": {
+          "word_final": "ஏ",
+          "insert": "எகரம்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-076",
+      "number": 76,
+      "concept": "சே மரப்பெயரின் ஒடு மர இயல்பு",
+      "type": "noun_pattern_inheritance",
+      "source_text": "சேஎன் மரப்பெயர் ஒடுமர இயற்றே.",
+      "interpretation_ta": "சே என்னும் மரப்பெயர் ஒடு மரத்தின் இயல்பைப் போன்றதாகும்.",
+      "formal_rule": {
+        "rule_type": "inherit_noun_pattern",
+        "parameters": {
+          "word": "சே",
+          "reference": "ஒடு மர இயல்பு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-077",
+      "number": 77,
+      "concept": "பெற்றம் வந்தால் முற்றின் சாரியை",
+      "type": "sariyai_selection",
+      "source_text": "பெற்றம் ஆயின் முற்றஇன் வேண்டும்.",
+      "interpretation_ta": "பெற்றம் என்ற நிலை ஏற்பட்டால் முற்றின் சாரியை வேண்டும்.",
+      "formal_rule": {
+        "rule_type": "insert_sariyai",
+        "parameters": {
+          "condition": "பெற்றம்",
+          "sariyai": "முற்றின்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-078",
+      "number": 78,
+      "concept": "ஐகார ஈற்றுப் பெயருக்கு வல்லெழுத்து மிகுதல்",
+      "type": "consonant_gemination",
+      "source_text": "ஐகார இறுதிப் பெயர்நிலை முன்னர்\nவேற்றுமை ஆயின் வல்லெழுத்து மிகுமே.",
+      "interpretation_ta": "ஐகாரத்தில் முடியும் பெயர்நிலைக்கு வேற்றுமை உருபு சேரும்போது வல்லெழுத்து மிகும்.",
+      "formal_rule": {
+        "rule_type": "geminate_consonant",
+        "parameters": {
+          "noun_final": "ஐகாரம்",
+          "context": "வேற்றுமை",
+          "operation": "வல்லெழுத்து மிகுதல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-079",
+      "number": 79,
+      "concept": "சுட்டுமுதல் இறுதி உருபியல் நிலை",
+      "type": "deictic_morphology",
+      "source_text": "சுட்டுமுதல் இறுதி உருபியல் நிலையும்.",
+      "interpretation_ta": "சுட்டுமுதல் இறுதி உருபியல் நிலையைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "preserve_morphological_state",
+        "parameters": {
+          "class": "சுட்டுமுதல் இறுதி",
+          "operation": "உருபியல் நிலை"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-080",
+      "number": 80,
+      "concept": "விசைமரம், ஞெமை, நமை, சேமரம்",
+      "type": "tree_name_classification",
+      "source_text": "விசைமரக் கிளவியும் ஞெமையும் நமையும்\nஅவை முப்பெயரும் சேமர இயல.",
+      "interpretation_ta": "விசைமரக் கிளவி, ஞெமை, நமை ஆகிய மூன்று பெயர்களும் சேமர இயல்பை உடையன.",
+      "formal_rule": {
+        "rule_type": "classify_tree_names",
+        "parameters": {
+          "names": [
+            "விசைமரம்",
+            "ஞெமை",
+            "நமை"
+          ],
+          "shared_pattern": "சேமர இயல்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-081",
+      "number": 81,
+      "concept": "பனை, அரை, ஆவிரை பெயர்களின் அம்மு சாரியை",
+      "type": "sariyai_and_vowel_elision",
+      "source_text": "பனையும் அரையும் ஆவிரைக் கிளவியும்\nநினையும் காலை அம்மொடு சிவணும்\nஐஎன் இறுதி அரை வரைந்து கெடுமே\nமெய்அவண் ஒழிய என்மனார் புலவர்.",
+      "interpretation_ta": "பனை, அரை, ஆவிரை ஆகியவை அம்மு சாரியுடன் புணரும்; ஐ இறுதி அரை அளவுக்கு கெட்டு, மெய் மட்டும் நிலைக்கும் என்கிறது.",
+      "formal_rule": {
+        "rule_type": "join_sariyai_and_elide_vowel",
+        "parameters": {
+          "forms": [
+            "பனை",
+            "அரை",
+            "ஆவிரை"
+          ],
+          "sariyai": "அம்மு",
+          "operations": [
+            "ஐ இறுதி அரை வரை கெடுதல்",
+            "மெய் நிலைத்தல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-082",
+      "number": 82,
+      "concept": "பனை முன் அட்டு வரும்போது ஐகார மாற்றம்",
+      "type": "vowel_alternation",
+      "source_text": "பனையின் முன்னர் அட்டு வருகாலை\nநிலைஇன்று ஆகும் ஐஎன் உயிரே\nஆகாரம் வருதல் ஆவயினான.",
+      "interpretation_ta": "பனை முன் அட்டு வரும்போது ஐ உயிர் நிலைபெறாது; ஆகாரம் தோன்றும்.",
+      "formal_rule": {
+        "rule_type": "change_vowel",
+        "parameters": {
+          "word": "பனை",
+          "trigger": "அட்டு",
+          "operations": [
+            "ஐ உயிர் கெடுதல்",
+            "ஆகாரம் வருதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-083",
+      "number": 83,
+      "concept": "கொடி முன் ஐ நிற்றல்",
+      "type": "vowel_retention",
+      "source_text": "கொடிமுன் வரினே ஐ அவண் நிற்பக்\nகடிநிலை இன்றே வல்லெழுத்து மிகுதி.",
+      "interpretation_ta": "கொடி முன் வரும்போது ஐ நிலைபெறும்; வல்லெழுத்து மிகுதல் கட்டாயமில்லை.",
+      "formal_rule": {
+        "rule_type": "retain_vowel_and_block_gemination",
+        "parameters": {
+          "trigger": "கொடி முன்",
+          "vowel": "ஐ",
+          "operations": [
+            "ஐ நிற்றல்",
+            "வல்லெழுத்து மிகுதி கட்டாயமின்மை"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-084",
+      "number": 84,
+      "concept": "திங்கள், நாள் தொடர்புடைய முன்னைய இயல்பு",
+      "type": "inherit_previous_rule",
+      "source_text": "திங்களும் நாளும் முந்து கிளந்தன்ன.",
+      "interpretation_ta": "திங்கள், நாள் ஆகியவை முன்னர் கூறிய இயல்பை ஒத்தவை.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "forms": [
+            "திங்கள்",
+            "நாள்"
+          ],
+          "reference": "முன்னர் கூறிய இயல்பு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-085",
+      "number": 85,
+      "concept": "மழை சொல்லின் வளி இயல்பு",
+      "type": "noun_pattern_inheritance",
+      "source_text": "மழைஎன் கிளவி வளிஇயல் நிலையும்.",
+      "interpretation_ta": "மழை என்னும் சொல் வளி இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "inherit_noun_pattern",
+        "parameters": {
+          "word": "மழை",
+          "reference": "வளி இயல்"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-086",
+      "number": 86,
+      "concept": "வேட்கை சொல்லின் ஐ இறுதி மாற்றம்",
+      "type": "consonant_and_vowel_elision",
+      "source_text": "செய்யுள் மருங்கின் வேட்கை என்னும்\nஐஎன் இறுதி அவாமுன் வரினே\nமெய்யொடும் கெடுதல் என்மனார் புலவர்\nடகாரம் ணகாரம் ஆதல் வேண்டும்.",
+      "interpretation_ta": "செய்யுள் சூழலில் வேட்கை என்னும் சொல்லின் ஐ இறுதி அவா முன் வரும்போது மெய்யுடன் கெட்டு, டகரம் ணகரமாகும்.",
+      "formal_rule": {
+        "rule_type": "transform_consonant_and_elide",
+        "parameters": {
+          "word": "வேட்கை",
+          "environment": "அவா முன்",
+          "operations": [
+            "ஐ இறுதி மெய்யுடன் கெடுதல்",
+            "டகரம் → ணகரம்"
+          ],
+          "context": "செய்யுள்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-087",
+      "number": 87,
+      "concept": "ஓகார இறுதி ஏகார இயல்பு",
+      "type": "vowel_alternation",
+      "source_text": "ஓகார இறுதி ஏகார இயற்றே.",
+      "interpretation_ta": "ஓகாரத்தில் முடியும் இறுதி ஏகார இயல்பைப் பெறும்.",
+      "formal_rule": {
+        "rule_type": "map_vowel_quality",
+        "parameters": {
+          "source": "ஓகாரம்",
+          "target": "ஏகார இயல்பு"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-088",
+      "number": 88,
+      "concept": "மாறுகொள் எச்சம், வினா, ஐயம்",
+      "type": "consonant_natural_joining",
+      "source_text": "மாறுகொள் எச்சமும் வினாவும் ஐயமும்\nகூறிய வல்லெழுத்து இயற்கை ஆகும்.",
+      "interpretation_ta": "மாறுகொள் எச்சம், வினா, ஐயம் ஆகியவற்றில் கூறிய வல்லெழுத்து இயல்பு அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_consonant_naturalness",
+        "parameters": {
+          "classes": [
+            "மாறுகொள் எச்சம்",
+            "வினா",
+            "ஐயம்"
+          ],
+          "operation": "வல்லெழுத்து இயற்கை"
+        }
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-089",
+      "number": 89,
+      "concept": "மற்ற வடிவங்களின் நிலை",
+      "type": "inherit_previous_rule",
+      "source_text": "ஒழிந்ததன் நிலையும் மொழிந்தவற்று இயற்றே.",
+      "interpretation_ta": "முன்னர் கூறியவற்றைத் தவிர்ந்த பிற வடிவங்களும் கூறிய இயல்பைப் பின்பற்றும்.",
+      "formal_rule": {
+        "rule_type": "inherit_previous_rule",
+        "parameters": {
+          "scope": "ஒழிந்த வடிவங்கள்",
+          "reference": "மொழிந்த விதிகள்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-090",
+      "number": 90,
+      "concept": "வேற்றுமையில் ஒகரம் வருதல்",
+      "type": "vowel_insertion",
+      "source_text": "வேற்றுமைக் கண்ணும் அதன் ஓரற்றே\nஒகரம் வருதல் ஆவயினான.",
+      "interpretation_ta": "வேற்றுமைச் சூழலில் முன்னைய விதி பொருந்தி ஒகரம் தோன்றும்.",
+      "formal_rule": {
+        "rule_type": "insert_vowel",
+        "parameters": {
+          "context": "வேற்றுமை",
+          "vowel": "ஒகரம்"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-091",
+      "number": 91,
+      "concept": "இல் உடன் கிளத்தல்",
+      "type": "natural_joining",
+      "source_text": "இல்லொடு கிளப்பின் இயற்கை ஆகும்.",
+      "interpretation_ta": "இல் உடன் சேர்த்துக் கூறும்போது இயல்பாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_natural_joining",
+        "parameters": {
+          "form": "இல் + உடன் கிளத்தல்",
+          "operation": "இயல்பு"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-092",
+      "number": 92,
+      "concept": "உருபியல் நிலை மற்றும் வல்லெழுத்து இயல்பு",
+      "type": "morphological_consonant_rule",
+      "source_text": "உருபியல் நிலையும் மொழியுமார் உளவே\nஆவயின் வல்லெழுத்து இயற்கை ஆகும்.",
+      "interpretation_ta": "உருபியல் நிலை பெறும் சொற்களும் உள்ளன; அந்நிலையில் வல்லெழுத்து இயல்பாக அமையும்.",
+      "formal_rule": {
+        "rule_type": "preserve_consonant_naturalness",
+        "parameters": {
+          "class": "உருபியல் நிலை",
+          "operation": "வல்லெழுத்து இயற்கை"
+        }
+      },
+      "confidence": "needs_commentary"
+    },
+    {
+      "id": "எழுத்து-உயிர்மயங்கியல்-093",
+      "number": 93,
+      "concept": "ஔகார ஈற்றுப் பெயருக்கு உகரம்",
+      "type": "vowel_insertion_and_gemination",
+      "source_text": "ஔகார இறுதிப் பெயர்நிலை முன்னர்\nஅல்வழியானும் வேற்றுமைக் கண்ணும்\nவல்லெழுத்து மிகுதல் வரைநிலை இன்றே\nஅவ்விரு ஈற்றும் உகரம் வருதல்\nசெவ்விது என்ப சிறந்திசினோரே.",
+      "interpretation_ta": "ஔகார ஈற்றுப் பெயர்நிலைக்கு வேற்றுமை மற்றும் அல்வழிச் சூழல்களில் வல்லெழுத்து மிகுதல் கட்டாயமில்லை; இரு ஈற்றுகளிலும் உகரம் வருவது பொருத்தமானது.",
+      "formal_rule": {
+        "rule_type": "insert_vowel_and_allow_variation",
+        "parameters": {
+          "noun_final": "ஔகாரம்",
+          "contexts": [
+            "அல்வழி",
+            "வேற்றுமை"
+          ],
+          "operations": [
+            "வல்லெழுத்து மிகுதல் கட்டாயமின்மை",
+            "உகரம் வருதல்"
+          ]
+        }
+      },
+      "confidence": "needs_commentary"
+    }
+  ]
+}
