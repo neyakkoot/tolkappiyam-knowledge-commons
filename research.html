@@ -79,19 +79,32 @@ async function loadIyal(i){
    const uraiRes=await fetch(URAI_BASE+uraiFile);
    if(!uraiRes.ok)throw new Error('நச்சினார்க்கினியர் உரை ஏற்றப்படவில்லை · HTTP '+uraiRes.status+' · '+uraiFile);
    const urai=await uraiRes.json();
-   const byNumber=new Map((urai.sutras||[]).map(s=>[Number(s.number),s]));
-   d.sutras=(d.sutras||[]).map(s=>{
-    const u=byNumber.get(Number(s.number));
-    return u?{...s,commentary_naccinarkkiniyar:u.commentary_naccinarkkiniyar||'',commentary_source_id:u.id||''}:s;
+   const sourceSutras=d.sutras||[];
+   const uraiSutras=urai.sutras||[];
+   if(sourceSutras.length!==uraiSutras.length){
+    throw new Error('நூற்பா எண்ணிக்கை பொருந்தவில்லை: மூலத் தரவு '+sourceSutras.length+'; உரைத் தரவு '+uraiSutras.length+' ('+uraiFile+')');
+   }
+   // Computational files number sutras locally within each iyal; commentary files retain the
+   // continuous adhikaram numbering. Pair by validated sequence position, never by local number.
+   d.sutras=sourceSutras.map((s,index)=>{
+    const u=uraiSutras[index];
+    return {...s,
+     commentary_naccinarkkiniyar:String(u.commentary_naccinarkkiniyar||'').trim(),
+     commentary_source_id:u.id||'',
+     commentary_source_number:u.number??null,
+     commentary_available:Boolean(String(u.commentary_naccinarkkiniyar||'').trim())
+    };
    });
    d.commentary='நச்சினார்க்கினியர் உரை';
+   d.commentary_count=d.sutras.filter(s=>s.commentary_available).length;
+   d.commentary_missing=d.sutras.length-d.commentary_count;
   }else{
    res=await fetch((currentBook==='porul' && currentIyal<2 ? URAI_BASE : BASE)+file);
    if(!res.ok)throw new Error('HTTP '+res.status+' · '+file);
    d=await res.json();
   }
   currentData=d;
-  $('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name+(currentBook==='ezhuthu'?' · நச்சினார்க்கினியர் உரை இணைக்கப்பட்டது':'');
+  $('pageMeta').textContent=(d.sutra_count??d.sutras?.length??0)+' நூற்பாக்கள் · '+d.adhikaram+' · '+d.iyal.name+(currentBook==='ezhuthu'?' · நச்சினார்க்கினியர் உரை: '+d.commentary_count+'/'+d.sutras.length+' கிடைக்கிறது':'');
   renderResults();
  }
  catch(e){$('pageMeta').textContent='தரவு கிடைக்கவில்லை';$('results').innerHTML='<div class="empty">இந்த இயலுக்கான JSON கோப்பை ஏற்ற இயலவில்லை.<br><small>'+esc(e.message)+'</small><br><a href="https://github.com/neyakkoot/tolkappiyam-knowledge-commons/tree/main/data" target="_blank">தரவுக் கோப்பகத்தைத் திற</a></div>';}
@@ -113,7 +126,7 @@ function renderResults(){
 function sutraCard(s){
  const rawComment=s.commentary_naccinarkkiniyar||'';
  const comments=s.commentaries||s.commentary||[];
- const commentHtml=rawComment?'<div class="details"><h4>நச்சினார்க்கினியர் உரை</h4><div class="commentary-text">'+esc(rawComment)+'</div></div>':(Array.isArray(comments)&&comments.length?comments.map(c=>'<div class="details"><h4>'+esc(c.commentator||c.author||'உரையாசிரியர்')+'</h4>'+esc(c.text||c.content||'')+'</div>').join(''):'<div class="details">இந்த நூற்பாவுக்கான உரையாசிரியர் தரவு இன்னும் சேர்க்கப்படவில்லை.</div>');
+ const commentHtml=rawComment?'<div class="details"><h4>நச்சினார்க்கினியர் உரை</h4><div class="commentary-text">'+esc(rawComment)+'</div>'+(s.commentary_source_number!=null?'<small class="meta">உரைத் தரவு நூற்பா எண்: '+esc(s.commentary_source_number)+'</small>':'')+'</div>':(Array.isArray(comments)&&comments.length?comments.map(c=>'<div class="details"><h4>'+esc(c.commentator||c.author||'உரையாசிரியர்')+'</h4>'+esc(c.text||c.content||'')+'</div>').join(''):'<div class="details"><h4>நச்சினார்க்கினியர் உரை</h4>இந்த நூற்பாவுக்கான உரைப் புலம் இணைக்கப்பட்ட மூல JSON கோப்பில் காலியாக உள்ளது. ஆகவே உரை உருவாக்கப்படாமல், காலியாக இருப்பது வெளிப்படையாகக் காட்டப்படுகிறது.'+(s.commentary_source_number!=null?'<br><small class="meta">சரிபார்க்கப்பட்ட உரைத் தரவு நூற்பா எண்: '+esc(s.commentary_source_number)+'</small>':'')+'</div>');
  const rule=s.formal_rule||{};
  const interpretation=s.interpretation_ta||'தனிப்பட்ட விளக்கம் இன்னும் சேர்க்கப்படவில்லை.';
  const lines=Array.isArray(s.source_lines)&&s.source_lines.length?s.source_lines:String(s.source_text||'').split(/\\r?\\n/);
