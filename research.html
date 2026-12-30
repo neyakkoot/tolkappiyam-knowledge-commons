@@ -9,6 +9,11 @@
 .maincard{min-height:80vh;padding:22px}.crumb{font-size:11px;color:var(--muted)}.titleline{display:flex;justify-content:space-between;gap:10px;align-items:start;margin:8px 0 15px}.titleline h1{font:600 27px var(--serif);margin:0}.meta{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 11px;font-size:11px;cursor:pointer}.tabs button.active{background:var(--pale);border-color:#b6cabb;color:var(--green);font-weight:700}.searchbar{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}.searchbar button{background:var(--green);color:white;border:0;border-radius:8px;padding:8px 15px;font-size:12px;cursor:pointer}.results{display:grid;gap:10px}.sutra{position:relative;border:1px solid #dfd1aa;border-left:4px solid var(--gold);border-radius:14px;padding:20px 22px 19px;background:linear-gradient(135deg,#fffdf5,#f8f3e5);box-shadow:0 5px 18px #6f57200b;margin:4px 0 17px}.sutratop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
 .reader-card{padding:22px 26px 20px;background:linear-gradient(135deg,#fffdf7,#f7f1e2);border-left:4px solid var(--gold);box-shadow:0 7px 22px #65502a0d}
 .reader-head{display:flex;align-items:center;gap:13px;margin-bottom:14px;flex-wrap:wrap}
+.display-number{font:600 25px/1.45 var(--serif);color:#1c2923;margin:0 0 5px}
+.display-id{font:600 12px 'DM Sans',sans-serif;letter-spacing:.035em;color:var(--green);margin-bottom:20px}
+.reader-verse{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:0 0 18px;color:#202820;font:600 25px/1.85 var(--serif);letter-spacing:.005em}
+.verse-line{display:block;min-height:1.7em;white-space:pre-wrap}
+@media(max-width:650px){.display-number{font-size:22px}.display-id{margin-bottom:14px}.reader-verse{font-size:20px;line-height:1.9;gap:5px}}
 .reader-head .sutra-number{margin:0;min-width:68px;flex:0 0 auto}
 .reader-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 180px}
 .reader-meta .concept{margin:0;font-size:12px}
@@ -29,7 +34,7 @@
 <div class="searchbar"><input id="query" placeholder="நூற்பா எண், மூலச்சொல், கருத்து அல்லது விதிவகை தேடுக..."><button id="clear">அழிக்க</button></div><div class="results" id="results"><div class="empty">இடப்புறம் ஓர் இயலைத் தேர்ந்தெடுக்கவும்.</div></div><div class="pager" id="pager"></div>
 </main></div>
 <script>
-const BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/';
+const BASE='https://raw.githubusercontent.com/neyakkoot/tolkappiyam-knowledge-commons/main/data/tolkappiyam_ezhuthathikaram_porulathikaram_sollathikaram_linebreaks/';
 const books={
  ezhuthu:{name:'எழுத்ததிகாரம்',prefix:'tolkappiyam_ezhuthathikaram_iyal',items:[['நூல் மரபு','01'],['மொழி மரபு','02'],['பிறப்பியல்','03'],['புணரியல்','04'],['தொகை மரபு','05'],['உருபியல்','06'],['உயிர்மயங்கியல்','07'],['புள்ளிமயங்கியல்','08'],['குற்றியலுகரப் புணரியல்','09']]},
  sol:{name:'சொல்லதிகாரம்',prefix:'tolkappiyam_sollathikaram_iyal',items:[['கிளவியாக்கம்','01'],['வேற்றுமையியல்','02'],['வேற்றுமைமயங்கியல்','03'],['விளிமரபு','04'],['பெயரியல்','05'],['வினையியல்','06'],['இடையியல்','07'],['உரியியல்','08'],['எச்சவியல்','09']]},
@@ -44,9 +49,9 @@ const ezNames=['noolmarabu','mozhi_mરabu','pirappiyal','punariyal','thogaimara
 const ezCanonical=['noolmarabu','mozhimarabu','pirappiyal','punariyal','thogaimarabu','urubiyal','uyirmayangiyal','pullimayangiyal','kutriyalugarappunariyal'];
 const filename=(book,i)=>{
  const p=books[book].prefix, no=String(i+1).padStart(2,'0');
- if(book==='ezhuthu')return p+no+'_computational.json';
+ if(book==='ezhuthu')return p+no+'_computational_linebreaks.json';
  const slug=slugs[book][i];
- return p+no+'_'+slug+'_computational.json';
+ return p+no+'_'+slug+'_computational_linebreaks.json';
 };
 let currentBook='ezhuthu',currentIyal=-1,currentData=null,currentView='sutras',page=1,filtered=[];
 const PER=20;
@@ -83,7 +88,7 @@ function sutraCard(s){
  const interpretation=s.interpretation_ta||'தனிப்பட்ட விளக்கம் இன்னும் சேர்க்கப்படவில்லை.';
  const lines=Array.isArray(s.source_lines)&&s.source_lines.length?s.source_lines:String(s.source_text||'').split(/\\r?\\n/);
  const verseHtml=lines.map(line=>'<span class="verse-line">'+esc(line)+'</span>').join('');
- return '<article class="sutra reader-card"><div class="sutra-tools"><button type="button" title="நூற்பாவை நகலெடு" onclick="copySutra('+Number(s.number)+')">▢</button><button type="button" title="நூற்பாவைக் கேள்" onclick="speakSutra('+Number(s.number)+')">♫</button></div><div class="reader-head"><div class="sutra-number"><strong>'+esc(s.number)+'</strong><span>நூற்பா</span></div><div class="reader-meta"><span class="sid">'+esc(s.id||('SUTRA-'+s.number))+'</span><span class="concept">'+esc(s.concept||s.type||'')+'</span></div><span class="badge">'+esc(s.confidence||'நிலை குறிப்பிடப்படவில்லை')+'</span></div><div class="reader-verse" id="verse-'+Number(s.number)+'">'+verseHtml+'</div><div class="reader-utility"><span>மூல நூற்பா</span><span>'+lines.length+' வரிகள்</span></div><div class="actions"><button class="smallbtn toggle" data-target="interp-'+s.number+'">உரை / விளக்கத்தைக் காண்க</button><button class="smallbtn toggle" data-target="rule-'+s.number+'">கணினிசார் விதி</button><button class="smallbtn toggle" data-target="comm-'+s.number+'">உரையாசிரியர் அடுக்கு</button></div><div class="interpretation" id="interp-'+s.number+'" hidden><b>உரை / கருத்துக் குறிப்பு</b><br>'+esc(interpretation)+'</div><div class="details" id="rule-'+s.number+'" hidden><h4>கணினிசார் விதி</h4><pre>'+esc(JSON.stringify(rule,null,2))+'</pre></div><div id="comm-'+s.number+'" hidden>'+commentHtml+'</div></article>';
+ return '<article class="sutra reader-card"><div class="sutra-tools"><button type="button" title="நூற்பாவை நகலெடு" onclick="copySutra('+Number(s.number)+')">▢</button><button type="button" title="நூற்பாவைக் கேள்" onclick="speakSutra('+Number(s.number)+')">♫</button></div><div class="display-number">நூற்பா '+esc(s.number)+'</div><div class="display-id">'+esc(s.id||('SUTRA-'+s.number))+'</div><div class="reader-verse" id="verse-'+Number(s.number)+'">'+verseHtml+'</div><div class="reader-utility"><span>மூல நூற்பா</span><span>'+lines.length+' வரிகள்</span></div><div class="actions"><button class="smallbtn toggle" data-target="interp-'+s.number+'">உரை / விளக்கத்தைக் காண்க</button><button class="smallbtn toggle" data-target="rule-'+s.number+'">கணினிசார் விதி</button><button class="smallbtn toggle" data-target="comm-'+s.number+'">உரையாசிரியர் அடுக்கு</button></div><div class="interpretation" id="interp-'+s.number+'" hidden><b>உரை / கருத்துக் குறிப்பு</b><br>'+esc(interpretation)+'</div><div class="details" id="rule-'+s.number+'" hidden><h4>கணினிசார் விதி</h4><pre>'+esc(JSON.stringify(rule,null,2))+'</pre></div><div id="comm-'+s.number+'" hidden>'+commentHtml+'</div></article>';
 }
 function copySutra(n){const s=(currentData?.sutras||[]).find(x=>Number(x.number)===Number(n));if(!s)return;navigator.clipboard?.writeText(s.source_text||'').then(()=>toast('நூற்பா நகலெடுக்கப்பட்டது')).catch(()=>toast('நகலெடுக்க இயலவில்லை'));}
 function speakSutra(n){const s=(currentData?.sutras||[]).find(x=>Number(x.number)===Number(n));if(!s||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.source_text);u.lang='ta-IN';u.rate=.82;window.speechSynthesis.speak(u);}
