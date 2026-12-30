@@ -4,6 +4,8 @@ This repository folder is a proposed integrated GitHub Pages experience.
 
 https://tholkappiyam.org/ezhuthathikaram.php
 
+https://neyakkoot.github.io/tolkappiyam-knowledge-commons/
+
 ## Structure
 - `index.html` — multilingual discovery hub / gateway.
 - `app/` — static scholarly reader from the Digital Tolkappiyam project (3 books, 27 iyals, 1,603 sutra records, dictionary and note layers).
