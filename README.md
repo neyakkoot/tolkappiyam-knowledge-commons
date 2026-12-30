@@ -1,22 +1,50 @@
-# தொல்காப்பிய உலகம் | Tolkāppiyam Knowledge Commons
+# தொல்காப்பிய அறிவுக் களஞ்சியம் | Tolkāppiyam Knowledge Commons
 
-This repository folder is a proposed integrated GitHub Pages experience.
+A Tamil-first, source-aware digital research environment for the Tolkāppiyam: primary text, iyal-level JSON data, commentarial editions, lexical and grammatical analysis, and computational rule representations.
 
-https://tholkappiyam.org/ezhuthathikaram.php
+## Live site
+- GitHub Pages: https://neyakkoot.github.io/tolkappiyam-knowledge-commons/
+- Research reader: https://neyakkoot.github.io/tolkappiyam-knowledge-commons/research.html
+- Repository data: https://github.com/neyakkoot/tolkappiyam-knowledge-commons/tree/main/data
 
-https://neyakkoot.github.io/tolkappiyam-knowledge-commons/
+## Current architecture
+- `index.html` — project landing page and scholarly overview.
+- `research.html` — dynamic research reader. It fetches the iyal JSON resources directly from `data/` on the main branch.
+- `portal.html` — retained learning and reading portal.
+- `data/` — computational JSON files and supporting research datasets.
 
-## Structure
-- `index.html` — multilingual discovery hub / gateway.
-- `app/` — static scholarly reader from the Digital Tolkappiyam project (3 books, 27 iyals, 1,603 sutra records, dictionary and note layers).
-- `portal.html` — learning interface from the supplied Android/web portal, including guided learning, quiz, games and articulation demonstration.
-- `android.css`, `android.js`, `manifest.webmanifest`, `sw.js` — supporting assets for the preserved portal copy.
+## Research data layers
+1. **Primary text** — adhikaram, iyal, sutra number, stable identifier, source text.
+2. **Commentary layer** — commentator, edition, publication year, page/folio, text segments, source citation and rights status.
+3. **Linguistic analysis** — lexical concepts, morphology, syntax, semantics, examples and cross-sutra links.
+4. **Computational rule layer** — machine-readable rule type, parameters, implementation status and test cases.
+5. **Editorial provenance** — source edition, transcription method, OCR status, reviewer, confidence and revision history.
 
-## Deploy
-Publish the repository root with GitHub Pages.
+Commentary records should be separate from the primary sutra text so that multiple commentators and editions can be attached without overwriting the base text. Recommended future commentary record fields:
 
-## Important editorial and rights notes
-The supplied Digital Tolkappiyam project documentation states that the 1961 Tamil commentary was transcribed and OCR-cross-checked but includes unresolved readings/warnings, and that the English 2001 edition was OCR-extracted. Keep edition labels and verification status visible. Confirm copyright/permission before redistribution of the 1961 commentary and 2001 English translation. This proposal preserves those supplied files as received; it does not claim scholarly verification.
+```json
+{
+  "commentary_id": "commentator-edition-sutra-segment",
+  "sutra_id": "பொருள்-மரபியல்-001",
+  "commentator": "உரையாசிரியர் பெயர்",
+  "work": "உரை நூல் பெயர்",
+  "edition": "பதிப்பு விவரம்",
+  "year": null,
+  "page": null,
+  "text": "உரைப்பகுதி",
+  "source_reference": "நூல் / பக்கம் / URL",
+  "rights_status": "to_be_confirmed",
+  "verification_status": "needs_review"
+}
+```
 
-## Multilingual plan
-Language selector currently demonstrates the planned language collection. It does not pretend that reviewed translations already exist. Add language content in separately versioned modules after expert review, terminology alignment, source citations and permissions checks.
+## Editorial and scholarly policy
+- Preserve the primary sutra text as a distinct textual witness.
+- Never silently merge commentary, paraphrase, editorial notes or model-generated interpretations into the source text.
+- Record edition, page/folio and provenance for each commentary segment.
+- Mark OCR/AI-derived content as unverified until reviewed by a qualified editor.
+- Keep rights and permission status visible before redistributing copyrighted editions.
+- Treat computational rules as hypotheses until tested against examples and expert review.
+
+## Deployment
+The repository root is intended for GitHub Pages. The research reader uses the `main/data/` raw-content path; keep filenames and the manifest synchronized when adding or renaming data files.
