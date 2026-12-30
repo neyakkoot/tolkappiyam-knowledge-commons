@@ -138,7 +138,7 @@ async function loadIyalQuiz(){
   const data=await response.json();
   if(!Array.isArray(data.questions)||data.questions.length!==20)throw new Error('இந்த இயலின் வினாக்கள் 20 ஆக இல்லை.');
   if(data.questions.some(q=>!Array.isArray(q.options)||q.options.length!==4||!Array.isArray(q.correctValues)||q.correctValues.length!==1))throw new Error('வினா அமைப்பில் சரிபார்க்க வேண்டிய பிழை உள்ளது.');
-  currentQuiz=data;start.disabled=false;start.textContent='விளையாட்டைத் தொடங்கு · 20 வினாக்கள்';
+  currentQuiz=data;panel.hidden=currentView!=='quiz';game.hidden=true;start.disabled=false;start.textContent='விளையாட்டைத் தொடங்கு · 20 வினாக்கள்';
   start.onclick=beginIyalQuiz;
  }catch(err){
   currentQuiz=null;start.disabled=true;start.textContent='வினாடி வினா கிடைக்கவில்லை';
